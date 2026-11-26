@@ -103,7 +103,7 @@ function generateOnePageResume(outputPath) {
       .fillColor(mutedColor)
       .text("   |   ", { underline: false, continued: true })
       .fillColor(secondaryColor)
-      .text("Portfolio (sanjaibuilds.cv)", { link: "https://www.sanjaibuilds.cv/", underline: true });
+      .text("Portfolio (heysanjai.cv)", { link: "https://heysanjai.cv/", underline: true });
 
     // --- SUMMARY BOX ---
     doc.y = startY + 79;
@@ -263,7 +263,7 @@ function generateOnePageResume(outputPath) {
       "3rd Prize Winner in Intercollege Hackathon (BIS)",
       "Next.js, Python, Multimodal Vision AI, OCR Parsing, RAG Knowledge Graph, Vector DB",
       [
-        { label: "3rd Prize Announcement", url: "https://www.sanjaibuilds.cv/#achievements" },
+        { label: "3rd Prize Announcement", url: "https://heysanjai.cv/#achievements" },
         { label: "GitHub", url: "https://github.com/Sanjai-Gopal" },
       ],
       [

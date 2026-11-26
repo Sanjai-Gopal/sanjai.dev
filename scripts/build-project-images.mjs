@@ -699,7 +699,7 @@ async function main() {
             <text x="0" y="140" fill="#f8fafc" font-family="monospace" font-size="13"><tspan fill="#f43f5e">createAuthBackend</tspan>(app, {</text>
             <text x="24" y="164" fill="#f8fafc" font-family="monospace" font-size="13">jwtSecret: process.env.JWT_SECRET,</text>
             <text x="24" y="188" fill="#f8fafc" font-family="monospace" font-size="13">mongoUri: process.env.MONGO_URI,</text>
-            <text x="24" y="212" fill="#f8fafc" font-family="monospace" font-size="13">cookieDomain: <tspan fill="#34d399">".sanjaibuilds.cv"</tspan>,</text>
+            <text x="24" y="212" fill="#f8fafc" font-family="monospace" font-size="13">cookieDomain: <tspan fill="#34d399">".heysanjai.cv"</tspan>,</text>
             <text x="24" y="236" fill="#f8fafc" font-family="monospace" font-size="13">secure: <tspan fill="#f59e0b">true</tspan></text>
             <text x="0" y="260" fill="#f8fafc" font-family="monospace" font-size="13">});</text>
             <text x="0" y="296" fill="#a855f7" font-family="monospace" font-size="13">app.<tspan fill="#60a5fa">listen</tspan>(<tspan fill="#f59e0b">5000</tspan>);</text>

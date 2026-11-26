@@ -56,7 +56,7 @@ function generateComprehensiveResume(outputPath) {
         .fillColor(lightMuted)
         .font("Helvetica")
         .fontSize(7.5)
-        .text(`Sanjai — Curriculum Vitae  •  https://www.sanjaibuilds.cv/`, left, footerY, {
+        .text(`Sanjai — Curriculum Vitae  •  https://heysanjai.cv/`, left, footerY, {
           width: contentWidth - 80,
         })
         .text(`Page ${pageNum} of ${totalPages}`, left + contentWidth - 60, footerY, {
@@ -125,7 +125,7 @@ function generateComprehensiveResume(outputPath) {
       .fillColor(mutedColor)
       .text("   |   ", { underline: false, continued: true })
       .fillColor(secondaryColor)
-      .text("Portfolio (sanjaibuilds.cv)", { link: "https://www.sanjaibuilds.cv/", underline: true });
+      .text("Portfolio (heysanjai.cv)", { link: "https://heysanjai.cv/", underline: true });
 
     // Summary Box
     doc.y = startY + 86;
@@ -301,7 +301,7 @@ function generateComprehensiveResume(outputPath) {
       "3rd Prize Winner in Intercollege Hackathon (BIS)",
       "Next.js, Python, Multimodal Vision AI, OCR Parsing, RAG Knowledge Graph, Vector DB",
       [
-        { label: "3rd Prize Announcement", url: "https://www.sanjaibuilds.cv/#achievements" },
+        { label: "3rd Prize Announcement", url: "https://heysanjai.cv/#achievements" },
         { label: "GitHub", url: "https://github.com/Sanjai-Gopal" },
       ],
       [
@@ -326,7 +326,7 @@ function generateComprehensiveResume(outputPath) {
       .font("Helvetica")
       .fillColor(mutedColor)
       .fontSize(8.5)
-      .text("   —   Professional Resume Continued  |  sanjai.sparkmail@gmail.com  |  sanjaibuilds.cv");
+      .text("   —   Professional Resume Continued  |  sanjai.sparkmail@gmail.com  |  heysanjai.cv");
 
     doc
       .moveTo(left, 46)

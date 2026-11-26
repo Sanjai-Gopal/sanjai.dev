@@ -79,11 +79,11 @@ function generateOriginalResume(outputPath) {
       .fillColor(mutedColor)
       .text("   |   ", { underline: false, continued: true })
       .fillColor(secondaryColor)
-      .text("LinkedIn", { link: "https://linkedin.com/in/sanjai-dev", underline: true, continued: true })
+      .text("LinkedIn", { link: "https://www.linkedin.com/in/sanjai2306/", underline: true, continued: true })
       .fillColor(mutedColor)
       .text("   |   ", { underline: false, continued: true })
       .fillColor(secondaryColor)
-      .text("Portfolio", { link: "https://www.sanjaibuilds.cv/", underline: true });
+      .text("Portfolio", { link: "https://heysanjai.cv/", underline: true });
 
     // --- SUMMARY BOX ---
     doc.y = startY + 92;
@@ -252,7 +252,7 @@ function generateOriginalResume(outputPath) {
       "BIS Smart Compliance",
       [
         { label: "GitHub", url: "https://github.com/Sanjai-Gopal" },
-        { label: "3rd Prize (BIS Hackathon)", url: "https://www.sanjaibuilds.cv/#achievements" },
+        { label: "3rd Prize (BIS Hackathon)", url: "https://heysanjai.cv/#achievements" },
       ],
       [
         "Built the frontend and application workflow for a product compliance and consumer safety application, securing 3rd Prize in Intercollege Hackathon (BIS).",

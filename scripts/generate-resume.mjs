@@ -61,7 +61,7 @@ function generateResume(outputPath) {
       .fontSize(9)
       .text("Portfolio: ", { continued: true })
       .fillColor(secondaryColor)
-      .text("sanjaibuilds.cv", { link: "https://www.sanjaibuilds.cv/", continued: true })
+      .text("heysanjai.cv", { link: "https://heysanjai.cv/", continued: true })
       .fillColor(mutedColor)
       .text("  •  GitHub: ", { continued: true })
       .fillColor(secondaryColor)

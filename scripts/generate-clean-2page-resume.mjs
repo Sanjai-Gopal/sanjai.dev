@@ -105,7 +105,7 @@ function generateClean2PageResume(outputPath) {
       .fillColor(mutedColor)
       .text("   |   ", { underline: false, continued: true })
       .fillColor(secondaryColor)
-      .text("Portfolio (sanjaibuilds.cv)", { link: "https://www.sanjaibuilds.cv/", underline: true });
+      .text("Portfolio (heysanjai.cv)", { link: "https://heysanjai.cv/", underline: true });
 
     // Summary Box
     doc.y = startY + 82;
@@ -281,7 +281,7 @@ function generateClean2PageResume(outputPath) {
       "3rd Prize Winner in Intercollege Hackathon (BIS)",
       "Next.js, Python, Multimodal Vision AI, OCR Parsing, RAG Knowledge Graph, Vector DB",
       [
-        { label: "3rd Prize Announcement", url: "https://www.sanjaibuilds.cv/#achievements" },
+        { label: "3rd Prize Announcement", url: "https://heysanjai.cv/#achievements" },
         { label: "GitHub", url: "https://github.com/Sanjai-Gopal" },
       ],
       [
@@ -295,7 +295,7 @@ function generateClean2PageResume(outputPath) {
       .fillColor(lightMuted)
       .font("Helvetica")
       .fontSize(7.5)
-      .text(`Sanjai — Curriculum Vitae  •  https://www.sanjaibuilds.cv/`, left, 822, {
+      .text(`Sanjai — Curriculum Vitae  •  https://heysanjai.cv/`, left, 822, {
         width: contentWidth - 80,
       })
       .text(`Page 1 of 2`, left + contentWidth - 60, 822, {
@@ -317,7 +317,7 @@ function generateClean2PageResume(outputPath) {
       .font("Helvetica")
       .fillColor(mutedColor)
       .fontSize(8.2)
-      .text("   —   Professional Resume Continued  |  sanjai.sparkmail@gmail.com  |  sanjaibuilds.cv");
+      .text("   —   Professional Resume Continued  |  sanjai.sparkmail@gmail.com  |  heysanjai.cv");
 
     doc
       .moveTo(left, 41)
@@ -534,7 +534,7 @@ function generateClean2PageResume(outputPath) {
       .fillColor(lightMuted)
       .font("Helvetica")
       .fontSize(7.5)
-      .text(`Sanjai — Curriculum Vitae  •  https://www.sanjaibuilds.cv/`, left, 822, {
+      .text(`Sanjai — Curriculum Vitae  •  https://heysanjai.cv/`, left, 822, {
         width: contentWidth - 80,
       })
       .text(`Page 2 of 2`, left + contentWidth - 60, 822, {

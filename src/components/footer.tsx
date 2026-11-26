@@ -10,15 +10,14 @@ export function Footer() {
             href={sanjaiProfile.url}
             className="font-bold text-foreground underline underline-offset-4 decoration-foreground/80 hover:text-primary transition-colors"
           >
-            Sanjai Gopal
-          </a>{" "}
-          🤍
+            Sanjai
+          </a>
         </p>
         <p className="text-xs text-muted-foreground/80">
           AI &amp; Data Science Student • Full Stack Developer • Freelancer
         </p>
         <p className="pt-1 text-xs text-muted-foreground/50">
-          © {new Date().getFullYear()} Sanjai Gopal. All rights reserved.
+          © {new Date().getFullYear()} Sanjai. All rights reserved.
         </p>
       </div>
     </footer>
