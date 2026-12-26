@@ -8,21 +8,21 @@ const BLUR_FADE_DELAY = 0.04;
 const pillars = [
   {
     icon: Bot,
-    title: "Autonomous AI Agents",
+    title: "Autonomous AI & Security",
     description:
-      "Designing tool-calling agents, retrieval pipelines, and multi-turn clinical workflows with state machines and offline resilience.",
+      "Architecting multi-agent ROI engines, conformal prediction pipelines, and zero-execution AI model supply-chain security tools (ECDSA P-256 & SARIF).",
   },
   {
     icon: Code2,
     title: "Full-Stack Architecture",
     description:
-      "Building scalable React 19, Next.js, and FastAPI systems with strict TypeScript, automated testing, and 100/100 performance scores.",
+      "Shipping production React 19, Next.js, and FastAPI platforms backed by PostgreSQL, Alembic migrations, Redis, Playwright E2E, and 100/100 Lighthouse scores.",
   },
   {
     icon: Trophy,
     title: "Competitive Engineering",
     description:
-      "Ranked Top 17 nationally in Data Science & ML, 3rd Prize at BIS Intercollege Hackathon, and active competitor in SIH, ISRO, and UNESCO hackathons.",
+      "1st Prize in Secfoo Competition, National Finalist at Founder Kolkata 1.0, 3rd Prize in IEEE GDTQW & BIS, and National Rank 17 (96%) in Data Science & ML.",
   },
 ];
 

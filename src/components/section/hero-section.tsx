@@ -41,7 +41,7 @@ export function HeroSection() {
 
           <BlurFade delay={BLUR_FADE_DELAY * 4}>
             <p className="max-w-xl text-pretty text-sm leading-relaxed text-muted-foreground sm:text-base">
-              2nd-year B.Tech student in Artificial Intelligence & Data Science at Sri Krishna College of Engineering and Technology (SKCET, 9.0 CGPA). Engineering autonomous AI agents, distributed full-stack platforms, and real-time telemetry systems.
+              {sanjaiProfile.heroDescription}
             </p>
           </BlurFade>
 

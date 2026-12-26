@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     template: `%s — ${sanjaiProfile.name}`,
   },
   description:
-    "Official portfolio of Sanjai, AI & Data Science Engineer at SKCET (9.0 CGPA). Building autonomous AI agents, full-stack systems, and real-time ML telemetry.",
+    "Official portfolio of Sanjai, AI & Full-Stack Systems Engineer at SKCET (9.0 CGPA). 1st Prize Secfoo, Finalist Founder Kolkata 1.0, 3rd Prize IEEE GDTQW & BIS.",
   keywords: [
     "Sanjai",
     "Sanjai Gopal",
@@ -120,7 +120,14 @@ export default function RootLayout({
         image: `${sanjaiProfile.url}me.jpg`,
         jobTitle: "AI & Full-Stack Systems Engineer",
         description:
-          "2nd-year B.Tech AI & Data Science student at SKCET (9.0 CGPA) building production web platforms, autonomous AI agents, and competitive hackathon projects.",
+          "AI & Full-Stack Systems Engineer at SKCET (9.0 CGPA) architecting autonomous AI agents, zero-execution model security tools, and scalable web platforms. 1st Prize Secfoo, Finalist Founder Kolkata 1.0, 3rd Prize IEEE GDTQW & BIS.",
+        award: [
+          "1st Prize — Secfoo Competition",
+          "Finalist — Founder Kolkata 1.0",
+          "3rd Prize — IEEE GDTQW Competition",
+          "3rd Prize — BIS Intercollege Hackathon",
+          "National Rank 17 — Infotact Data Science & ML Assessment (96%)",
+        ],
         alumniOf: {
           "@type": "CollegeOrUniversity",
           name: "Sri Krishna College of Engineering and Technology (SKCET)",

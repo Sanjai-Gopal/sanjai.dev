@@ -21,8 +21,8 @@ export function AchievementsSection() {
       <BlurFade delay={BLUR_FADE_DELAY}>
         <SectionHeading
           eyebrow="Recognition"
-          title="Hackathons & Engineering Honors"
-          description="National hackathon placements, Smart India Hackathon blockchain systems, and top national rankings in applied machine learning."
+          title="Competitions, Hackathons & Honors"
+          description="1st Prize at Secfoo, Founder Kolkata 1.0 Finalist, 3rd Prize at IEEE GDTQW & BIS, and Top 17 national ranking in applied machine learning."
         />
       </BlurFade>
 

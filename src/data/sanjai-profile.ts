@@ -3,17 +3,17 @@ export const portfolioUrl: string = "https://heysanjai.cv/";
 export const sanjaiProfile = {
   name: "Sanjai",
   initials: "S",
-  headline: "2nd-year AIDS @ SKCET | Open to AI Internships | Building Intelligent Software & Autonomous AI Agents",
+  headline: "AI & Full-Stack Systems Engineer | Autonomous AI Agents, Model Security & Scalable Web Platforms | B.Tech AI & DS @ SKCET (9.0 CGPA)",
   roles: [
-    "AI & Data Science Student",
-    "Full Stack Developer",
-    "Creative AI Agent Builder",
-    "Hackathon Competitor",
-    "Freelancer",
+    "AI & Full-Stack Systems Engineer",
+    "Autonomous AI Agent Architect",
+    "Applied ML & Security Builder",
+    "Competitive Hackathon Winner",
+    "Full-Stack Consultant",
   ],
-  heroBadge: "Available for Freelance, AI Collaborations & Internships",
+  heroBadge: "Open to AI Engineering Internships, Full-Stack Roles & Consulting",
   heroDescription:
-    "2nd-year AI & Data Science student at SKCET (9.0 CGPA) building production-ready web platforms, autonomous AI agents, and competitive hackathon projects.",
+    "AI & Full-Stack Systems Engineer (B.Tech AI & DS @ SKCET, 9.0 CGPA) architecting autonomous AI agents, zero-execution model supply-chain security tools, and production-grade web platforms. 1st Prize Secfoo · Finalist Founder Kolkata 1.0 · 3rd Prize IEEE GDTQW & BIS.",
   url: "https://heysanjai.cv/",
   portfolioUrl,
   location: "Coimbatore, Tamil Nadu, India",
@@ -38,15 +38,15 @@ export const sanjaiProfile = {
     location: "Coimbatore, Tamil Nadu, India",
   },
   aboutPoints: [
-    "2nd-year B.Tech AI & Data Science student at SKCET (9.0 CGPA)",
-    "Active hackathon competitor: ISRO Bharatiya Antariksh, UNESCO Youth, PromptWars × Catalyst, Hacker House Goa",
-    "3rd Prize in Intercollege Hackathon (BIS) for ComplyAI Smart Consumer Platform",
-    "National Rank 17 in Data Science & ML Assessment Test by Infotact Solutions (96% Score)",
-    "Certified by DeepLearning.AI (Andrew Ng), NPTEL IIT Madras (Elite 70%), Google, IBM, and IIIT-H",
-    "Building production-grade web platforms, creative AI agents, and real-time environmental telemetry",
+    "1st Prize in Secfoo Competition for agentic application security review and SARIF-compliant vulnerability triage",
+    "National Finalist at Founder Kolkata 1.0 — engineered and pitched a scalable venture-ready product",
+    "3rd Prize in IEEE GDTQW Competition & 3rd Prize in BIS Intercollege Hackathon (ComplyAI)",
+    "National Rank 17 in Data Science & ML Assessment Test by Infotact Solutions (96% / 95.97 Score)",
+    "B.Tech AI & Data Science at SKCET (9.0 CGPA) · Certified by DeepLearning.AI, NPTEL IIT Madras, Google, IBM & IIIT-H",
+    "Shipping zero-execution AI model security desks, multi-agent ROI engines, and production full-stack platforms",
   ],
   aboutIntro:
-    "AI & Data Science student at SKCET | Builder | Problem Solver. I like taking an idea, learning what’s needed, and turning it into something that actually works. Exploring AI/ML, Generative AI, Python, Backend Development & MLOps through projects, hackathons, and hands-on learning. Learning → Building → Improving → Repeating.",
+    "AI & Full-Stack Systems Engineer with a proven track record of shipping production-grade web platforms, multi-agent AI pipelines, and security tooling. From zero-execution ML model auditors and conformalized creator-ROI engines to full-stack agri-supply-chain marketplaces, I design deterministic, observable, and scalable software.",
   facts: [
     { label: "Year", value: "2nd Year" },
     { label: "Degree", value: "B.Tech AI & Data Science" },
@@ -56,10 +56,10 @@ export const sanjaiProfile = {
     { label: "Graduation", value: "2029" },
   ],
   metrics: [
-    { value: "10+", label: "Hackathons", description: "ISRO, UNESCO, Google Devs, Unstop & Devfolio" },
-    { value: "9.0", label: "SKCET CGPA", description: "B.Tech Artificial Intelligence & Data Science" },
-    { value: "3rd Prize", label: "BIS Hackathon", description: "Intercollege Smart Consumer Competition" },
-    { value: "Rank 17", label: "Data Science & ML", description: "96% score in national ML assessment" },
+    { value: "1st Prize", label: "Secfoo Competition", description: "Agentic AppSec & Automated Security Review" },
+    { value: "Finalist", label: "Founder Kolkata 1.0", description: "National Startup & Product Pitch" },
+    { value: "3rd Prize", label: "IEEE GDTQW & BIS", description: "IEEE GDTQW & BIS Smart Consumer" },
+    { value: "Rank 17", label: "National ML (96%)", description: "Infotact Data Science & ML · 9.0 CGPA" },
   ],
   freelancing: {
     badge: "Available for Freelance & Contract Work",
@@ -98,6 +98,7 @@ export const sanjaiProfile = {
         "Computer Vision",
         "scikit-learn",
         "LightGBM",
+        "Conformal Prediction (CQR)",
         "TensorFlow",
         "MLOps",
       ],
@@ -124,7 +125,7 @@ export const sanjaiProfile = {
     },
     {
       category: "Databases & Cloud",
-      items: ["PostgreSQL", "Supabase", "MongoDB", "SQLite", "Firebase", "SQLAlchemy"],
+      items: ["PostgreSQL", "Supabase", "MongoDB", "SQLite", "Firebase", "Redis", "SQLAlchemy", "Alembic"],
     },
     {
       category: "DevOps & Engineering Tools",
@@ -137,6 +138,8 @@ export const sanjaiProfile = {
         "Render",
         "Vitest",
         "Playwright",
+        "SARIF 2.1.0",
+        "Web Crypto (ECDSA P-256)",
         "Hardhat",
         "AWS",
         "VS Code",
@@ -146,6 +149,65 @@ export const sanjaiProfile = {
     },
   ],
   projects: [
+    {
+      title: "WeightGuard Web",
+      category: "AI & Agents",
+      highlight: "AI Supply-Chain Security",
+      description:
+        "Zero-execution AI model & agent supply-chain security desk built for the Open Agentic Web Challenge. Inspects .pt, .bin, and .pkl opcode streams in-browser without running torch.load(), audits Jinja2 SSTI and trust_remote_code gadgets, scans live Hugging Face Hub repos, and signs ECDSA P-256 + SHA-256 MBOM and SARIF 2.1.0 attestations.",
+      technologies: [
+        "JavaScript",
+        "Web Crypto (ECDSA P-256)",
+        "SARIF 2.1.0",
+        "Static Opcode Analysis",
+        "Web Components",
+        "Supply-Chain Security",
+      ],
+      github: "https://github.com/Sanjai-Gopal/weightguard-web",
+      live: undefined,
+      image: "/projects/weightguard.png",
+      imageAlt: "WeightGuard Web zero-execution AI model and agent supply-chain security workbench",
+    },
+    {
+      title: "Spend It Right (EnCode 2027)",
+      category: "AI & Agents",
+      highlight: "IIT Guwahati × Live2.ai",
+      description:
+        "AI-native creator campaign co-pilot engineered for EnCode 2027 (UDGAM'27, IIT Guwahati × Live2.ai). Orchestrates four specialist agents—Trend Scout, Influencer Intel (Residual HistGradientBoostingRegressor + Conformalized Quantile Regression 80% CI), Campaign Auditor, and a greedy marginal-ROI knapsack Planner with natural-language pushback re-planning.",
+      technologies: [
+        "Python",
+        "Multi-Agent Systems",
+        "HistGradientBoosting",
+        "Conformal Prediction (CQR)",
+        "scikit-learn",
+        "ROI Optimization",
+      ],
+      github: "https://github.com/Sanjai-Gopal/encode-2027-spend-it-right",
+      live: undefined,
+      image: "/projects/spend-it-right.png",
+      imageAlt: "Spend It Right multi-agent creator campaign co-pilot dashboard",
+    },
+    {
+      title: "HarvestAI",
+      category: "Full Stack",
+      highlight: "Agri-Supply-Chain Platform",
+      description:
+        "Post-harvest loss-reduction and agricultural supply-chain platform connecting farmers, buyers, storage providers, and transport operators. Features deterministic surplus lot matching, capacity-safe cold/dry storage booking, Alembic-migrated PostgreSQL schemas, Redis caching, PyJWT + bcrypt auth, and Playwright E2E regression tests.",
+      technologies: [
+        "React 19",
+        "TypeScript",
+        "FastAPI",
+        "PostgreSQL",
+        "Alembic",
+        "Redis",
+        "Playwright",
+        "scikit-learn",
+      ],
+      github: "https://github.com/Sanjai-Gopal/Harvest_AI",
+      live: undefined,
+      image: "/projects/harvestai.png",
+      imageAlt: "HarvestAI post-harvest surplus rescue and cold storage booking platform",
+    },
     {
       title: "CareNest AI",
       category: "AI & Agents",
@@ -289,7 +351,7 @@ export const sanjaiProfile = {
     },
     {
       title: "Tattoo Studio Website",
-      category: "Freelance",
+      category: "Client Work",
       highlight: "Production Client Site",
       description:
         "Modern responsive storefront built for a tattoo studio featuring appointment requests, rich image galleries, and smooth scroll interactions.",
@@ -620,6 +682,24 @@ export const sanjaiProfile = {
   ],
   achievements: [
     {
+      title: "1st Prize — Secfoo Competition",
+      tag: "1st Prize · AI & AppSec",
+      description:
+        "Awarded 1st Prize at the Secfoo Competition for engineering high-precision agentic security review workflows, automated SAST and secret-scanning pipelines, and SARIF-compliant vulnerability triage.",
+    },
+    {
+      title: "Finalist — Founder Kolkata 1.0",
+      tag: "National Finalist · Startup Pitch",
+      description:
+        "Selected as a National Finalist at Founder Kolkata 1.0, architecting and pitching a scalable, venture-ready software product from technical prototype to investor-grade execution.",
+    },
+    {
+      title: "3rd Prize — IEEE GDTQW Competition",
+      tag: "3rd Prize · IEEE",
+      description:
+        "Secured 3rd Prize in the IEEE GDTQW Competition for technical innovation, disciplined system architecture, and applied engineering under competitive evaluation.",
+    },
+    {
       title: "Smart India Hackathon (SIH) 2026",
       tag: "Cybersecurity & Blockchain",
       description:
@@ -710,19 +790,19 @@ export const sanjaiProfile = {
     { label: "Location", value: "Coimbatore, Tamil Nadu, India", href: undefined },
   ],
   chatSuggestions: [
-    "Tell me about CareNest AI.",
-    "Tell me about Swasthya Sathi AI.",
-    "What hackathons has Sanjai won?",
+    "Tell me about WeightGuard Web.",
+    "Tell me about Spend It Right (EnCode 2027).",
+    "Tell me about HarvestAI.",
+    "What competitions and hackathons has Sanjai won?",
     "What are Sanjai's technical skills?",
-    "Is Sanjai available for freelance or internships?",
-    "Tell me about Sanjai's education at SKCET.",
+    "Is Sanjai available for internships or consulting?",
     "How can I contact Sanjai?",
   ],
   chat: {
     intro:
-      "Welcome! I'm Ask Sanjai, the official AI portfolio concierge for Sanjai. I can walk you through his verified projects (CareNest AI, Swasthya Sathi AI, AQI24), hackathons (SIH 2026, BIS 3rd Prize, ISRO), technical skills, or freelance availability.",
+      "Welcome! I'm Ask Sanjai, the official AI portfolio concierge for Sanjai. I can walk you through his latest systems (WeightGuard Web, Spend It Right, HarvestAI, CareNest AI, AQI24), competition honors (1st Prize Secfoo, Finalist Founder Kolkata 1.0, 3rd Prize IEEE GDTQW & BIS, National Rank 17 ML), and engineering availability.",
     boundary:
-      "I am Ask Sanjai, Sanjai's official AI portfolio concierge. I can only speak about Sanjai—his projects, engineering skills, education, certifications, and experience.\n\nTry asking:\n• Who is Sanjai?\n• Tell me about CareNest AI.\n• Tell me about Swasthya Sathi AI.\n• What hackathons has Sanjai won?\n• How can I contact Sanjai?",
+      "I am Ask Sanjai, Sanjai's official AI portfolio concierge. I can only speak about Sanjai—his projects, engineering skills, education, certifications, and experience.\n\nTry asking:\n• Who is Sanjai?\n• Tell me about WeightGuard Web.\n• Tell me about HarvestAI.\n• What competitions has Sanjai won?\n• How can I contact Sanjai?",
     unavailable:
       "Ask Sanjai is temporarily unavailable. Please try again in a moment or contact Sanjai directly at sanjai.sparkmail@gmail.com.",
   },
