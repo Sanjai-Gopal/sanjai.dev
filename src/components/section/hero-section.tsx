@@ -1,7 +1,7 @@
 import BlurFade from "@/components/magicui/blur-fade";
 import { HeroPipeline } from "@/components/hero-pipeline";
 import { sanjaiProfile } from "@/data/sanjai-profile";
-import { Download } from "lucide-react";
+import { FileText } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -91,12 +91,11 @@ export function HeroSection() {
               Works
             </Link>
             <Link
-              href={sanjaiProfile.resumeUrl}
-              download
-              aria-label="Download ATS Resume"
+              href="#resume"
+              aria-label="View Resume on Website"
               className="inline-flex h-10 items-center gap-1.5 rounded-full border border-border bg-card/70 px-4 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
             >
-              <Download className="size-3.5" aria-hidden />
+              <FileText className="size-3.5" aria-hidden />
               <span>Resume</span>
             </Link>
           </div>

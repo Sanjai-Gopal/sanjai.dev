@@ -18,6 +18,7 @@ const dockSections = [
   { id: "projects", label: "Works", href: "#projects" },
   { id: "about", label: "About", href: "#about" },
   { id: "achievements", label: "Honors", href: "#achievements" },
+  { id: "resume", label: "Resume", href: "#resume" },
   { id: "contact", label: "Contact", href: "#contact" },
 ] as const;
 

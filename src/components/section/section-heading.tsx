@@ -23,7 +23,7 @@ export function SectionHeading({
         </span>
         <div className="flex-1 h-px bg-gradient-to-l from-transparent via-border/70 to-border" />
       </div>
-      <h2 className="text-center text-2xl font-bold tracking-tight leading-tight text-balance sm:text-3xl text-foreground">
+      <h2 className="text-center font-display text-2xl font-bold tracking-[-0.03em] leading-tight text-balance sm:text-3xl text-foreground">
         {title}
       </h2>
       {description ? (
