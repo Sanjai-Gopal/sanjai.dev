@@ -13,19 +13,19 @@ export function HeroSection() {
       className="relative flex min-h-[78vh] flex-col items-center justify-center gap-10 py-10 text-center"
     >
       <div className="relative z-10 flex max-w-2xl flex-col items-center gap-5">
-        {/* Clean Avatar */}
+        {/* Clean Borderless Portrait */}
         <BlurFade delay={BLUR_FADE_DELAY}>
           <div className="relative group">
-            <div className="relative overflow-hidden rounded-full border border-border/80 bg-card p-1 shadow-lg transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-105">
+            <div className="relative overflow-hidden rounded-full shadow-2xl transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-105">
               <Image
                 src={sanjaiProfile.avatarUrl}
                 alt={`${sanjaiProfile.name} — AI & Full-Stack Systems Engineer`}
-                width={256}
-                height={256}
+                width={512}
+                height={512}
                 priority
                 quality={95}
-                sizes="96px"
-                className="size-20 sm:size-24 rounded-full object-cover object-[center_28%]"
+                sizes="144px"
+                className="size-32 sm:size-36 rounded-full object-cover object-[center_28%]"
               />
             </div>
           </div>
