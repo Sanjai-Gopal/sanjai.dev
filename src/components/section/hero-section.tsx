@@ -1,7 +1,6 @@
 import BlurFade from "@/components/magicui/blur-fade";
-import { HeroWordCycler } from "@/components/hero-word-cycler";
 import { sanjaiProfile } from "@/data/sanjai-profile";
-import { FileText } from "lucide-react";
+import { ArrowUpRight, FileText } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -11,65 +10,61 @@ export function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative flex min-h-[84vh] flex-col items-center justify-center gap-10 py-10 text-center"
+      className="relative flex min-h-[78vh] flex-col items-center justify-center gap-10 py-10 text-center"
     >
-      <div className="relative z-10 flex max-w-xl flex-col items-center gap-4">
-        {/* Avatar with subtle breathing halo */}
+      <div className="relative z-10 flex max-w-2xl flex-col items-center gap-5">
+        {/* Clean Avatar */}
         <BlurFade delay={BLUR_FADE_DELAY}>
           <div className="relative group">
-            <div className="absolute -inset-2 rounded-full bg-gradient-to-tr from-[#3d8be8]/25 via-emerald-500/15 to-transparent blur-lg opacity-65 transition-opacity duration-500 group-hover:opacity-100 animate-pulse" />
-            <div className="relative overflow-hidden rounded-full border border-border/80 bg-card p-1.5 shadow-xl transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-105">
+            <div className="relative overflow-hidden rounded-full border border-border/80 bg-card p-1 shadow-lg transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-105">
               <Image
                 src={sanjaiProfile.avatarUrl}
                 alt={`${sanjaiProfile.name} — AI & Full-Stack Systems Engineer`}
-                width={384}
-                height={384}
+                width={256}
+                height={256}
                 priority
                 quality={95}
-                sizes="(max-width: 640px) 128px, 176px"
-                className="size-32 sm:size-40 md:size-44 rounded-full object-cover object-[center_28%]"
+                sizes="96px"
+                className="size-20 sm:size-24 rounded-full object-cover object-[center_28%]"
               />
             </div>
           </div>
         </BlurFade>
 
-        {/* Clean Name & Animated Role Cycler */}
+        {/* Grounded Identity Pill */}
         <BlurFade delay={BLUR_FADE_DELAY * 2}>
-          <div className="flex flex-col items-center gap-2">
-            <div className="flex flex-wrap items-center justify-center gap-2 text-lg sm:text-xl font-medium tracking-tight text-muted-foreground">
-              <span>Hi, I&apos;m</span>
-              <span className="font-display text-xl sm:text-2xl font-bold text-foreground">
-                {sanjaiProfile.name}
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-0.5 text-xs font-medium text-muted-foreground">
-                <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                SKCET · 9.0 CGPA
-              </span>
-            </div>
-
-            <div className="text-xs sm:text-sm font-medium text-[#3d8be8]">
-              <HeroWordCycler />
-            </div>
+          <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-border/80 bg-card/80 px-3.5 py-1 text-xs font-medium text-muted-foreground shadow-2xs backdrop-blur-sm">
+            <span className="size-1.5 rounded-full bg-emerald-500" />
+            <span className="font-semibold text-foreground">{sanjaiProfile.name}</span>
+            <span>·</span>
+            <span>B.Tech AI &amp; DS @ SKCET (9.0 CGPA)</span>
           </div>
         </BlurFade>
 
-        {/* Bold Display Statement */}
+        {/* Natural, Confident Display Headline */}
         <BlurFade delay={BLUR_FADE_DELAY * 3}>
-          <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.12] text-foreground text-balance">
-            I architect AI agents &amp; ship full-stack systems.
+          <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.035em] leading-[1.1] text-foreground text-balance">
+            AI &amp; Full-Stack Systems Engineer.
           </h1>
         </BlurFade>
 
-        {/* Concise Bio */}
+        {/* Human, Grounded Bio */}
         <BlurFade delay={BLUR_FADE_DELAY * 4}>
-          <p className="max-w-lg text-pretty text-sm sm:text-base leading-relaxed text-muted-foreground">
-            Building zero-execution AI model security tools, multi-agent pipelines, and scalable platforms. 1st Prize Secfoo · Finalist Founder Kolkata 1.0 · 3rd Prize IEEE GDTQW &amp; BIS · National Rank 17 ML.
+          <p className="max-w-xl text-pretty text-sm sm:text-base leading-relaxed text-muted-foreground">
+            Designing and shipping production web platforms, autonomous AI agents, and model security tooling—from concept to verified deployment.
           </p>
         </BlurFade>
 
-        {/* Clean Glossy Pill CTAs */}
+        {/* Clean Action Bar */}
         <BlurFade delay={BLUR_FADE_DELAY * 5}>
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+            <Link
+              href="/projects"
+              className="btn-glossy-blue inline-flex h-10 items-center gap-1.5 rounded-full px-6 text-xs sm:text-sm font-semibold cursor-pointer active:scale-[0.97]"
+            >
+              <span>View Works</span>
+              <ArrowUpRight className="size-4" aria-hidden />
+            </Link>
             <Link
               href="/contact"
               className="btn-glossy-light inline-flex h-10 items-center justify-center rounded-full px-5 text-xs sm:text-sm font-semibold cursor-pointer active:scale-[0.97]"
@@ -77,14 +72,7 @@ export function HeroSection() {
               Get in touch
             </Link>
             <Link
-              href="/projects"
-              className="btn-glossy-blue inline-flex h-10 items-center justify-center rounded-full px-6 text-xs sm:text-sm font-semibold cursor-pointer active:scale-[0.97]"
-            >
-              Works
-            </Link>
-            <Link
               href="/resume"
-              aria-label="Open Resume Page"
               className="inline-flex h-10 items-center gap-1.5 rounded-full border border-border bg-card/70 px-4 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
             >
               <FileText className="size-3.5" aria-hidden />
@@ -94,26 +82,19 @@ export function HeroSection() {
         </BlurFade>
       </div>
 
-      {/* Minimalist 4-Metric Strip */}
+      {/* Unified Minimalist Credentials Strip (Clean, Zero Dock Overlap) */}
       <BlurFade delay={BLUR_FADE_DELAY * 6} className="w-full max-w-4xl">
-        <div className="grid grid-cols-2 gap-3 pt-4 sm:grid-cols-4 border-t border-border/60 text-left">
+        <div className="grid grid-cols-2 divide-y divide-border/60 rounded-2xl border border-border/80 bg-card/60 backdrop-blur-sm sm:grid-cols-4 sm:divide-x sm:divide-y-0">
           {sanjaiProfile.metrics.map((metric) => (
             <div
               key={metric.label}
-              className="group relative flex flex-col gap-0.5 overflow-hidden rounded-2xl border border-border/80 bg-card/40 p-4 transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 hover:border-[#3d8be8]/45 hover:bg-card hover:shadow-lg"
+              className="flex flex-col gap-0.5 px-4 py-3.5 text-left transition-colors hover:bg-secondary/40 first:rounded-tl-2xl last:rounded-br-2xl sm:first:rounded-l-2xl sm:last:rounded-r-2xl"
             >
-              <span
-                aria-hidden
-                className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-[#3d8be8]/60 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-              />
-              <span className="font-display text-lg font-bold tracking-tight text-foreground sm:text-xl">
+              <span className="font-display text-base sm:text-lg font-bold tracking-tight text-foreground">
                 {metric.value}
               </span>
-              <span className="text-xs font-semibold text-foreground/90">
+              <span className="text-xs font-medium text-foreground/85">
                 {metric.label}
-              </span>
-              <span className="text-[11px] text-muted-foreground leading-normal">
-                {metric.description}
               </span>
             </div>
           ))}
