@@ -209,6 +209,114 @@ export const sanjaiProfile = {
       imageAlt: "HarvestAI post-harvest surplus rescue and cold storage booking platform",
     },
     {
+      title: "VaultEdge Hybrid AI",
+      category: "AI & Agents",
+      highlight: "#BuildHybridAI 2026",
+      description:
+        "Privacy-first hybrid AI developer assistant and document analyzer featuring on-device PII redaction, local vector embeddings, Firebase AI Logic, and offline-resilient Firestore synchronization.",
+      technologies: [
+        "TypeScript",
+        "Firebase AI Logic",
+        "Firestore",
+        "Local Embeddings",
+        "PII Redaction",
+        "Hybrid AI",
+      ],
+      github: "https://github.com/Sanjai-Gopal/vaultedge-hybrid-ai",
+      live: undefined,
+      image: "/projects/forge.png",
+      imageAlt: "VaultEdge Hybrid AI developer assistant and local PII redaction workbench",
+    },
+    {
+      title: "ContextGuard AI (Codegeist 2026)",
+      category: "AI & Agents",
+      highlight: "Atlassian Codegeist 2026",
+      description:
+        "Cross-product Atlassian Forge application unifying Jira, Confluence, Bitbucket/GitHub, and Rovo for automated engineering context linking, PR risk awareness, and knowledge retrieval.",
+      technologies: [
+        "TypeScript",
+        "Atlassian Forge",
+        "Rovo AI",
+        "Jira & Confluence APIs",
+        "Bitbucket",
+      ],
+      github: "https://github.com/Sanjai-Gopal/contextguard-forge",
+      live: undefined,
+      image: "/projects/algoshelf.png",
+      imageAlt: "ContextGuard AI cross-product Atlassian Forge integration",
+    },
+    {
+      title: "Cortensor Agent SDK",
+      category: "AI & Agents",
+      highlight: "Cortensor Hackathon #5",
+      description:
+        "Verifiable multi-agent consensus and evaluation SDK, CLI, and telemetry dashboard enabling deterministic scoring, rubric benchmarking, and multi-model verification.",
+      technologies: [
+        "TypeScript",
+        "Multi-Agent Consensus",
+        "Evaluation SDK",
+        "CLI Tooling",
+        "Observability",
+      ],
+      github: "https://github.com/Sanjai-Gopal/cortensor-agent",
+      live: undefined,
+      image: "/projects/aqi24-backend.png",
+      imageAlt: "Cortensor Agent SDK verifiable multi-agent consensus dashboard",
+    },
+    {
+      title: "Terminal 3 Agent Sandbox",
+      category: "AI & Agents",
+      highlight: "DID/VC Security Sandbox",
+      description:
+        "Lightweight open-source capability and credential sandbox for AI agents featuring scoped DID/VC permissions, deterministic policy enforcement, automatic secret masking, and replayable audit logs.",
+      technologies: [
+        "TypeScript",
+        "DID / Verifiable Credentials",
+        "Policy Engine",
+        "Secret Masking",
+        "Audit Logging",
+      ],
+      github: "https://github.com/Sanjai-Gopal/terminal3-agent-tool",
+      live: undefined,
+      image: "/projects/weightguard.png",
+      imageAlt: "Terminal 3 Agent Sandbox scoped capability and audit log viewer",
+    },
+    {
+      title: "VASAW AI",
+      category: "Full Stack",
+      highlight: "AI Automation Platform",
+      description:
+        "End-to-end AI-powered business automation platform for automated lead discovery, qualification scoring, custom website generation, Vercel deployment, and WhatsApp outreach.",
+      technologies: [
+        "TypeScript",
+        "Next.js",
+        "AI Agents",
+        "Automation",
+        "Vercel",
+      ],
+      github: "https://github.com/Sanjai-Gopal/vasaw-ai",
+      live: "https://vasaw-ai.vercel.app",
+      image: "/projects/pipos.png",
+      imageAlt: "VASAW AI automated lead discovery and deployment platform",
+    },
+    {
+      title: "BharatSetu AI",
+      category: "AI & Agents",
+      highlight: "Civic & Public AI",
+      description:
+        "Intelligent multilingual civic assistance platform engineered with TypeScript to simplify public-service discovery and guided workflows.",
+      technologies: [
+        "TypeScript",
+        "Next.js",
+        "AI Integration",
+        "Multilingual UX",
+      ],
+      github: "https://github.com/Sanjai-Gopal/bharatsetu-ai",
+      live: "https://bharatsetu-ai-nu.vercel.app",
+      image: "/projects/carenest.png",
+      imageAlt: "BharatSetu AI multilingual civic assistant platform",
+    },
+    {
       title: "CareNest AI",
       category: "AI & Agents",
       highlight: "PromptWars × Catalyst Solo Hackathon",
@@ -683,9 +791,10 @@ export const sanjaiProfile = {
   achievements: [
     {
       title: "1st Prize — Secfoo Competition",
-      tag: "1st Prize · AI & AppSec",
+      tag: "1st Prize · 170 Pts Leaderboard #1",
       description:
-        "Awarded 1st Prize at the Secfoo Competition for engineering high-precision agentic security review workflows, automated SAST and secret-scanning pipelines, and SARIF-compliant vulnerability triage.",
+        "Ranked #1 overall on the Secfoo Hackathon contributor leaderboard (170 points—nearly double 2nd place) for engineering agentic SAST/secret-scanning workflows, architecture review automation, and SARIF vulnerability triage.",
+      url: "https://github.com/secfoo-com/secfoo/discussions/403",
     },
     {
       title: "Finalist — Founder Kolkata 1.0",
@@ -698,6 +807,13 @@ export const sanjaiProfile = {
       tag: "3rd Prize · IEEE",
       description:
         "Secured 3rd Prize in the IEEE GDTQW Competition for technical innovation, disciplined system architecture, and applied engineering under competitive evaluation.",
+    },
+    {
+      title: "Top 50 National Finalist — MineArena 1.0",
+      tag: "Devpost · 24-Hr National Hackathon",
+      description:
+        "Shortlisted among the Top 50 teams nationwide for MineArena 1.0 (BIET Davangere) for technical execution, problem relevance, and scalable system design.",
+      url: "https://minearena-1-0.devpost.com/",
     },
     {
       title: "Smart India Hackathon (SIH) 2026",

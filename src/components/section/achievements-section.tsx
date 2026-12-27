@@ -5,6 +5,7 @@ import BlurFade from "@/components/magicui/blur-fade";
 import { SectionHeading } from "@/components/section/section-heading";
 import { sanjaiProfile } from "@/data/sanjai-profile";
 import {
+  ArrowUpRight,
   Award,
   BookOpenCheck,
   BrainCircuit,
@@ -108,8 +109,19 @@ function HonorBentoCard({
       </div>
 
       {"tag" in honor && honor.tag ? (
-        <div className="relative z-10 pt-2 border-t border-border/50 text-[11px] font-medium text-muted-foreground">
-          {honor.tag}
+        <div className="relative z-10 flex items-center justify-between gap-2 pt-2 border-t border-border/50 text-[11px] font-medium text-muted-foreground">
+          <span>{honor.tag}</span>
+          {"url" in honor && honor.url ? (
+            <a
+              href={honor.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-[#3d8be8] hover:underline"
+            >
+              Verify
+              <ArrowUpRight className="size-3" aria-hidden />
+            </a>
+          ) : null}
         </div>
       ) : null}
     </motion.div>
@@ -182,11 +194,25 @@ export function AchievementsSection() {
                     <h4 className="font-display text-sm sm:text-base font-semibold text-foreground transition-colors group-hover:text-[#3d8be8]">
                       {item.title}
                     </h4>
-                    {"tag" in item && item.tag ? (
-                      <span className="rounded-full border border-border/80 bg-secondary/75 px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground">
-                        {item.tag}
-                      </span>
-                    ) : null}
+                    <div className="flex items-center gap-2">
+                      {"tag" in item && item.tag ? (
+                        <span className="rounded-full border border-border/80 bg-secondary/75 px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground">
+                          {item.tag}
+                        </span>
+                      ) : null}
+                      {"url" in item && item.url ? (
+                        <a
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Verify ${item.title}`}
+                          className="inline-flex items-center gap-1 rounded-full border border-border/80 bg-background px-2.5 py-0.5 text-[11px] font-medium text-[#3d8be8] hover:underline"
+                        >
+                          Verify
+                          <ArrowUpRight className="size-3" aria-hidden />
+                        </a>
+                      ) : null}
+                    </div>
                   </div>
 
                   <p className="text-[13px] leading-relaxed text-muted-foreground">
