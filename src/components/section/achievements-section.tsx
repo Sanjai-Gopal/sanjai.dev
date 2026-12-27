@@ -4,13 +4,35 @@ import { CertificateLightbox } from "@/components/certificate-lightbox";
 import BlurFade from "@/components/magicui/blur-fade";
 import { SectionHeading } from "@/components/section/section-heading";
 import { sanjaiProfile } from "@/data/sanjai-profile";
-import { ArrowUpRight, Award, Sparkles, Trophy } from "lucide-react";
+import {
+  Award,
+  BookOpenCheck,
+  BrainCircuit,
+  Globe,
+  Rocket,
+  Sparkles,
+  Trophy,
+} from "lucide-react";
 import { motion, useMotionTemplate, useMotionValue } from "motion/react";
 import Image from "next/image";
 import type React from "react";
 import { useState } from "react";
 
 const BLUR_FADE_DELAY = 0.04;
+
+const milestoneIcons = [
+  Rocket,
+  Award,
+  BrainCircuit,
+  Globe,
+  BookOpenCheck,
+  Globe,
+  Sparkles,
+  Rocket,
+  Trophy,
+  Sparkles,
+  BookOpenCheck,
+];
 
 function HonorBentoCard({
   honor,
@@ -98,19 +120,19 @@ export function AchievementsSection() {
   const [photo, setPhoto] = useState<string | null>(null);
 
   const featuredHonors = sanjaiProfile.achievements.slice(0, 3);
-  const milestoneLedger = sanjaiProfile.achievements.slice(3);
+  const roadmapMilestones = sanjaiProfile.achievements.slice(3);
 
   return (
-    <section id="achievements" className="flex min-h-0 flex-col gap-y-10 pt-2">
+    <section id="achievements" className="flex min-h-0 flex-col gap-y-12 pt-2">
       <BlurFade delay={BLUR_FADE_DELAY}>
         <SectionHeading
           eyebrow="Recognition"
-          title="Honors & Engineering Milestones"
+          title="Honors & Engineering Roadmap"
           description="Competitive awards, national hackathon placements, and verified technical benchmarks."
         />
       </BlurFade>
 
-      {/* Top 3 Flagship Honors — Executive Bento Podium with Cursor Spotlight */}
+      {/* Top 3 Flagship Honors — Executive Bento Podium */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {featuredHonors.map((honor, idx) => (
           <BlurFade key={honor.title} delay={BLUR_FADE_DELAY * 2 + idx * 0.06}>
@@ -119,60 +141,85 @@ export function AchievementsSection() {
         ))}
       </div>
 
-      {/* Editorial Milestone Ledger (Clean Scannable Rows) */}
-      <BlurFade delay={BLUR_FADE_DELAY * 4}>
-        <div className="overflow-hidden rounded-[20px] border border-border/80 bg-card/60 divide-y divide-border/60">
-          {milestoneLedger.map((item) => (
-            <div
-              key={item.title}
-              className="group flex flex-col gap-3 p-5 transition-colors hover:bg-secondary/35 sm:flex-row sm:items-start sm:justify-between sm:gap-6"
-            >
-              <div className="flex flex-col gap-1.5 sm:max-w-2xl">
-                <div className="flex flex-wrap items-center gap-2">
-                  <h4 className="font-display text-sm sm:text-[15px] font-semibold text-foreground group-hover:text-[#3d8be8] transition-colors">
-                    {item.title}
-                  </h4>
-                  {"tag" in item && item.tag ? (
-                    <span className="rounded-full border border-border/70 bg-background/70 px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground">
-                      {item.tag}
-                    </span>
+      {/* Connected Visual Roadmap */}
+      <div className="relative mx-auto w-full max-w-4xl">
+        {/* Subtle Gradient Vertical Rail */}
+        <div
+          aria-hidden
+          className="absolute bottom-6 left-5 top-6 w-px bg-gradient-to-b from-[#3d8be8]/60 via-emerald-500/40 to-transparent sm:left-6"
+        />
+
+        <div className="flex flex-col gap-5">
+          {roadmapMilestones.map((item, idx) => {
+            const Icon = milestoneIcons[idx % milestoneIcons.length];
+            return (
+              <motion.div
+                key={item.title}
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{
+                  duration: 0.4,
+                  delay: Math.min(idx * 0.05, 0.25),
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="group relative flex items-start gap-4 sm:gap-6"
+              >
+                {/* Glowing Icon Node on the Rail */}
+                <div className="relative z-10 mt-4 flex size-10 shrink-0 items-center justify-center rounded-2xl border border-border/80 bg-card text-[#3d8be8] shadow-sm transition-all duration-300 group-hover:scale-110 group-hover:border-[#3d8be8]/50 group-hover:shadow-[0_0_20px_rgba(61,139,232,0.28)] sm:size-12">
+                  <Icon className="size-4.5 sm:size-5" aria-hidden />
+                </div>
+
+                {/* Connected Roadmap Card */}
+                <div className="relative flex-1 overflow-hidden rounded-[20px] border border-black/[0.06] dark:border-white/[0.07] bg-card/80 p-5 shadow-[0_4px_20px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_28px_rgba(0,0,0,0.3)] backdrop-blur-sm transition-all duration-300 group-hover:-translate-y-0.5 group-hover:border-[#3d8be8]/40 group-hover:shadow-[0_12px_32px_rgba(0,0,0,0.08)]">
+                  {/* Top-edge hover accent */}
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-[#3d8be8]/60 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                  />
+
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-1.5">
+                    <h4 className="font-display text-sm sm:text-base font-semibold text-foreground transition-colors group-hover:text-[#3d8be8]">
+                      {item.title}
+                    </h4>
+                    {"tag" in item && item.tag ? (
+                      <span className="rounded-full border border-border/80 bg-secondary/75 px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground">
+                        {item.tag}
+                      </span>
+                    ) : null}
+                  </div>
+
+                  <p className="text-[13px] leading-relaxed text-muted-foreground">
+                    {item.description}
+                  </p>
+
+                  {"photos" in item ? (
+                    <div className="flex flex-wrap gap-2 pt-3">
+                      {item.photos.map((src, photoIndex) => (
+                        <button
+                          key={src}
+                          type="button"
+                          onClick={() => setPhoto(src)}
+                          aria-label={`View photo ${photoIndex + 1}`}
+                          className="relative size-16 overflow-hidden rounded-xl border border-border/80 transition-transform duration-200 hover:scale-105 hover:border-[#3d8be8]/60 cursor-pointer"
+                        >
+                          <Image
+                            src={src}
+                            alt={`${item.title} — photo ${photoIndex + 1}`}
+                            fill
+                            sizes="64px"
+                            className="object-cover"
+                          />
+                        </button>
+                      ))}
+                    </div>
                   ) : null}
                 </div>
-                <p className="text-[13px] leading-relaxed text-muted-foreground">
-                  {item.description}
-                </p>
-
-                {"photos" in item ? (
-                  <div className="flex flex-wrap gap-2 pt-2">
-                    {item.photos.map((src, photoIndex) => (
-                      <button
-                        key={src}
-                        type="button"
-                        onClick={() => setPhoto(src)}
-                        aria-label={`View photo ${photoIndex + 1}`}
-                        className="relative size-16 overflow-hidden rounded-xl border border-border/80 transition-transform duration-200 hover:scale-105 hover:border-[#3d8be8]/60 cursor-pointer"
-                      >
-                        <Image
-                          src={src}
-                          alt={`${item.title} — photo ${photoIndex + 1}`}
-                          fill
-                          sizes="64px"
-                          className="object-cover"
-                        />
-                      </button>
-                    ))}
-                  </div>
-                ) : null}
-              </div>
-
-              <ArrowUpRight
-                className="hidden size-4 shrink-0 text-muted-foreground/40 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#3d8be8] sm:block"
-                aria-hidden
-              />
-            </div>
-          ))}
+              </motion.div>
+            );
+          })}
         </div>
-      </BlurFade>
+      </div>
 
       <CertificateLightbox
         open={Boolean(photo)}
