@@ -234,13 +234,19 @@ export function AskSanjai() {
           onClick={() => setOpen(true)}
           aria-label="Open Ask Sanjai, AI assistant"
           aria-expanded={false}
-          whileHover={{ scale: 1.03 }}
+          whileHover={{ y: -2, scale: 1.03 }}
           whileTap={{ scale: 0.97 }}
-          className="fixed bottom-24 right-4 z-50 flex items-center gap-2 rounded-full border border-border/80 bg-background/95 text-foreground px-3.5 py-2 text-xs font-medium shadow-lg shadow-black/10 backdrop-blur-md transition-all hover:border-primary/50 hover:bg-card md:bottom-6 md:right-6"
+          transition={{ type: "spring", stiffness: 360, damping: 24 }}
+          className="group fixed bottom-20 right-4 z-50 flex items-center gap-2.5 overflow-hidden rounded-full border border-white/15 bg-[#2c2c2c] px-4 py-2 text-xs font-medium text-white shadow-[0_10px_28px_rgba(0,0,0,0.32)] transition-shadow hover:border-[#3d8be8]/60 hover:shadow-[0_14px_34px_rgba(61,139,232,0.3)] cursor-pointer md:bottom-5 md:right-6"
         >
-          <span className="size-2 rounded-full bg-emerald-500" />
-          <span className="font-semibold tracking-tight">Ask Sanjai</span>
-          <span className="rounded bg-muted/80 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">AI</span>
+          <span className="flex size-6 items-center justify-center rounded-full bg-gradient-to-br from-[#5fc3ff] to-[#1279ff] text-white shadow-xs transition-transform duration-300 group-hover:rotate-12">
+            <Sparkles className="size-3.5" aria-hidden />
+          </span>
+          <span className="font-display font-semibold tracking-tight">Ask Sanjai</span>
+          <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-semibold text-[#7dd3fc]">
+            <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            AI
+          </span>
         </motion.button>
       )}
     </AnimatePresence>
