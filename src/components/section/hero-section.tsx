@@ -37,11 +37,14 @@ export function HeroSection() {
 
             <div className="flex flex-wrap items-center justify-center gap-2.5 text-lg sm:text-xl font-medium tracking-tight text-muted-foreground">
               <span>I&apos;m</span>
-              <span className="relative inline-flex items-center border-[1.5px] border-[#9747ff] dark:border-[#b088ff] px-2.5 py-0.5 font-display font-bold text-foreground">
-                <span className="absolute -left-1 -top-1 size-1.5 border border-[#9747ff] dark:border-[#b088ff] bg-background" />
-                <span className="absolute -right-1 -top-1 size-1.5 border border-[#9747ff] dark:border-[#b088ff] bg-background" />
-                <span className="absolute -bottom-1 -left-1 size-1.5 border border-[#9747ff] dark:border-[#b088ff] bg-background" />
-                <span className="absolute -bottom-1 -right-1 size-1.5 border border-[#9747ff] dark:border-[#b088ff] bg-background" />
+              <span className="group/name relative inline-flex items-center border-[1.5px] border-[#9747ff] dark:border-[#b088ff] px-2.5 py-0.5 font-display font-bold text-foreground transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-[1.03]">
+                <span className="pointer-events-none absolute -top-5 left-0 rounded-t bg-[#9747ff] dark:bg-[#b088ff] px-1.5 py-0.5 font-mono text-[9px] font-semibold text-white opacity-0 transition-opacity duration-200 group-hover/name:opacity-100">
+                  ◇ Sanjai
+                </span>
+                <span className="absolute -left-1 -top-1 size-1.5 border border-[#9747ff] dark:border-[#b088ff] bg-background transition-transform duration-200 group-hover/name:scale-125" />
+                <span className="absolute -right-1 -top-1 size-1.5 border border-[#9747ff] dark:border-[#b088ff] bg-background transition-transform duration-200 group-hover/name:scale-125" />
+                <span className="absolute -bottom-1 -left-1 size-1.5 border border-[#9747ff] dark:border-[#b088ff] bg-background transition-transform duration-200 group-hover/name:scale-125" />
+                <span className="absolute -bottom-1 -right-1 size-1.5 border border-[#9747ff] dark:border-[#b088ff] bg-background transition-transform duration-200 group-hover/name:scale-125" />
                 {sanjaiProfile.name}
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-0.5 text-xs font-medium text-muted-foreground">
@@ -70,7 +73,7 @@ export function HeroSection() {
           <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
             <Link
               href="#projects"
-              className="btn-glossy-blue inline-flex h-10 items-center gap-2 rounded-full px-5 text-xs sm:text-sm font-semibold cursor-pointer"
+              className="btn-glossy-blue inline-flex h-10 items-center gap-2 rounded-full px-5 text-xs sm:text-sm font-semibold cursor-pointer active:scale-[0.97]"
             >
               <span>View Works</span>
               <ArrowDown className="size-3.5" aria-hidden />
@@ -78,7 +81,7 @@ export function HeroSection() {
             <Link
               href={sanjaiProfile.resumeUrl}
               download
-              className="btn-glossy-light inline-flex h-10 items-center gap-2 rounded-full px-5 text-xs sm:text-sm font-semibold cursor-pointer"
+              className="btn-glossy-light inline-flex h-10 items-center gap-2 rounded-full px-5 text-xs sm:text-sm font-semibold cursor-pointer active:scale-[0.97]"
             >
               <Download className="size-3.5" aria-hidden />
               <span>Resume</span>

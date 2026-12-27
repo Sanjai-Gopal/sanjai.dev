@@ -1,5 +1,6 @@
 import { AgentPlaygroundProvider } from "@/components/agent-playground";
 import { AskSanjaiEntry } from "@/components/ask-sanjai";
+import { CanvasEffects } from "@/components/canvas-effects";
 import { Footer } from "@/components/footer";
 import { MotionProvider } from "@/components/motion-provider";
 import Navbar from "@/components/navbar";
@@ -202,6 +203,7 @@ export default function RootLayout({
             <ScrollProgressBar />
             <TooltipProvider delayDuration={0}>
               <AgentPlaygroundProvider>
+                <CanvasEffects />
                 {/* Subtle executive top ambient glow */}
                 <div
                   className="pointer-events-none fixed inset-x-0 top-0 z-0 h-[480px] bg-gradient-to-b from-primary/[0.04] via-transparent to-transparent"
