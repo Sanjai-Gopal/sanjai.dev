@@ -218,16 +218,12 @@ export default function ChatPanel({
           <SanjaiAvatar className="size-8 rounded-lg" />
           <div className="flex flex-col leading-tight">
             <div className="flex items-center gap-2">
-              <span className="text-sm font-semibold tracking-tight text-foreground">
+              <span className="font-display text-sm font-semibold tracking-tight text-foreground">
                 Ask Sanjai
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-600 dark:text-emerald-400">
-                <span className="size-1.5 rounded-full bg-emerald-500" />
-                Verified AI
-              </span>
             </div>
-            <span className="text-[11px] text-muted-foreground mt-0.5 font-mono">
-              Groq · Real-Time Inference
+            <span className="text-[11px] text-muted-foreground mt-0.5">
+              Portfolio Assistant
             </span>
           </div>
         </div>
@@ -263,10 +259,10 @@ export default function ChatPanel({
               <SanjaiAvatar className="size-7 rounded-md" />
               <div className="flex flex-col">
                 <span className="text-xs font-semibold text-foreground">
-                  AI Portfolio Representative
+                  Portfolio Assistant
                 </span>
                 <span className="text-[11px] text-muted-foreground">
-                  10 Curated Projects · SKCET 9.0 CGPA · Hackathon Honors
+                  Projects · Honors · Experience
                 </span>
               </div>
             </div>
@@ -349,8 +345,8 @@ export default function ChatPanel({
 
       {/* Footer Info */}
       <div className="flex items-center justify-between border-t border-border/50 bg-muted/30 px-4 py-2 text-[10.5px] text-muted-foreground/75">
-        <span>Verified portfolio data</span>
-        <span className="font-mono text-[10px]">v2.4 · Groq</span>
+        <span>Portfolio Assistant</span>
+        <span>heysanjai.cv</span>
       </div>
     </motion.div>
   );
