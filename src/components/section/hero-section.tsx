@@ -1,5 +1,6 @@
 import BlurFade from "@/components/magicui/blur-fade";
 import { CopyEmailButton } from "@/components/copy-email-button";
+import { HeroFloatingObjects } from "@/components/hero-floating-objects";
 import { LiveStatusPill } from "@/components/live-status-pill";
 import { sanjaiProfile } from "@/data/sanjai-profile";
 import { ArrowDown, Download, Github, Linkedin } from "lucide-react";
@@ -11,8 +12,9 @@ const BLUR_FADE_DELAY = 0.04;
 export function HeroSection() {
   return (
     <section id="hero" className="relative flex flex-col items-center gap-8 pt-6 sm:pt-10 text-center">
+      <HeroFloatingObjects />
       {/* Centered Editorial Stack (Quentin Brivet-inspired canvas) */}
-      <div className="flex max-w-2xl flex-col items-center gap-5">
+      <div className="relative z-10 flex max-w-2xl flex-col items-center gap-5">
         <BlurFade delay={BLUR_FADE_DELAY}>
           <LiveStatusPill />
         </BlurFade>
@@ -118,9 +120,13 @@ export function HeroSection() {
           <p className="mt-3 text-[11px] text-muted-foreground/80">
             Press{" "}
             <kbd className="inline-flex items-center justify-center rounded border border-border bg-card px-1.5 py-0.5 font-mono text-[10px] font-semibold text-foreground shadow-2xs">
+              C
+            </kbd>{" "}
+            to pin a note ·{" "}
+            <kbd className="inline-flex items-center justify-center rounded border border-border bg-card px-1.5 py-0.5 font-mono text-[10px] font-semibold text-foreground shadow-2xs">
               D
             </kbd>{" "}
-            to toggle dark mode
+            for theme
           </p>
         </BlurFade>
       </div>

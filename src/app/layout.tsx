@@ -1,3 +1,4 @@
+import { AgentPlaygroundProvider } from "@/components/agent-playground";
 import { AskSanjaiEntry } from "@/components/ask-sanjai";
 import { Footer } from "@/components/footer";
 import { MotionProvider } from "@/components/motion-provider";
@@ -200,17 +201,19 @@ export default function RootLayout({
           <MotionProvider>
             <ScrollProgressBar />
             <TooltipProvider delayDuration={0}>
-              {/* Subtle executive top ambient glow */}
-              <div
-                className="pointer-events-none fixed inset-x-0 top-0 z-0 h-[480px] bg-gradient-to-b from-primary/[0.04] via-transparent to-transparent"
-                aria-hidden
-              />
-              <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-20 pb-24 sm:pt-24">
-                {children}
-              </div>
-              <Footer />
-              <Navbar />
-              <AskSanjaiEntry />
+              <AgentPlaygroundProvider>
+                {/* Subtle executive top ambient glow */}
+                <div
+                  className="pointer-events-none fixed inset-x-0 top-0 z-0 h-[480px] bg-gradient-to-b from-primary/[0.04] via-transparent to-transparent"
+                  aria-hidden
+                />
+                <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-20 pb-24 sm:pt-24">
+                  {children}
+                </div>
+                <Footer />
+                <Navbar />
+                <AskSanjaiEntry />
+              </AgentPlaygroundProvider>
             </TooltipProvider>
           </MotionProvider>
         </ThemeProvider>

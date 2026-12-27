@@ -1,3 +1,6 @@
+"use client";
+
+import { useAgentPlayground } from "@/components/agent-playground";
 import { Icons } from "@/components/icons";
 import { sanjaiProfile } from "@/data/sanjai-profile";
 import { Globe, Mail } from "lucide-react";
@@ -30,6 +33,8 @@ const footerLinks = [
 ];
 
 export function Footer() {
+  const { agentsActive, toggleAgents } = useAgentPlayground();
+
   return (
     <footer className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 pt-8 pb-28">
       {/* Figma Component Frame (Quentin Brivet-inspired) */}
@@ -72,12 +77,22 @@ export function Footer() {
       <div className="mt-10 flex flex-wrap items-center justify-center gap-3 text-xs text-muted-foreground">
         <span>© {new Date().getFullYear()} Sanjai</span>
         <span>·</span>
+        <button
+          type="button"
+          onClick={toggleAgents}
+          className="cursor-pointer underline decoration-dotted underline-offset-4 transition-colors hover:text-[#9747ff] dark:hover:text-[#b088ff]"
+        >
+          {agentsActive
+            ? "Stop unsupervised agents"
+            : "Let the agents work unsupervised"}
+        </button>
+        <span>·</span>
         <a
           href={sanjaiProfile.resumeUrl}
           download
           className="underline decoration-dotted underline-offset-4 transition-colors hover:text-foreground"
         >
-          Download ATS Resume (PDF)
+          ATS Resume (PDF)
         </a>
       </div>
     </footer>
