@@ -13,6 +13,7 @@ const pipelines = [
     metric: "0-Exec · ECDSA P-256",
     icon: ShieldCheck,
     accent: "text-emerald-500",
+    glow: "border-emerald-500/40 shadow-[0_0_20px_-6px_rgba(16,185,129,0.45)]",
     steps: [
       { title: "model.safetensors", sub: "8-byte header parse" },
       { title: "Opcode Gate", sub: "Block REDUCE / eval" },
@@ -27,6 +28,7 @@ const pipelines = [
     metric: "CQR 80% CI · +38.4%",
     icon: Cpu,
     accent: "text-[#9747ff] dark:text-[#b088ff]",
+    glow: "border-[#9747ff]/45 shadow-[0_0_20px_-6px_rgba(151,71,255,0.45)]",
     steps: [
       { title: "Campaign Brief", sub: "Natural language goal" },
       { title: "Trend Scout", sub: "Log-view momentum" },
@@ -41,6 +43,7 @@ const pipelines = [
     metric: "FastAPI · Playwright E2E",
     icon: Layers,
     accent: "text-[#3d8be8]",
+    glow: "border-[#3d8be8]/45 shadow-[0_0_20px_-6px_rgba(61,139,232,0.45)]",
     steps: [
       { title: "Surplus Lot", sub: "Farmer publish" },
       { title: "Buyer Match", sub: "Deterministic score" },
@@ -55,6 +58,7 @@ const pipelines = [
     metric: "National & IEEE",
     icon: Trophy,
     accent: "text-amber-500",
+    glow: "border-amber-500/45 shadow-[0_0_20px_-6px_rgba(245,158,11,0.45)]",
     steps: [
       { title: "Secfoo", sub: "1st Prize · AppSec" },
       { title: "Founder Kolkata", sub: "1.0 National Finalist" },
@@ -66,21 +70,35 @@ const pipelines = [
 
 export function HeroPipeline() {
   const [activeIdx, setActiveIdx] = useState(0);
+  const [activeStep, setActiveStep] = useState(0);
   const [paused, setPaused] = useState(false);
 
+  // Cycle pipeline tabs
   useEffect(() => {
     if (paused) return;
     const id = setInterval(() => {
       setActiveIdx((prev) => (prev + 1) % pipelines.length);
-    }, 4500);
+      setActiveStep(0);
+    }, 4400);
     return () => clearInterval(id);
   }, [paused]);
+
+  // Sequential signal pulse across stages 01 -> 02 -> 03 -> 04
+  useEffect(() => {
+    const stepTimer = setInterval(() => {
+      setActiveStep((prev) => (prev + 1) % 4);
+    }, 1050);
+    return () => clearInterval(stepTimer);
+  }, [activeIdx]);
 
   const current = pipelines[activeIdx];
   const Icon = current.icon;
 
   return (
-    <div
+    <motion.div
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       className="w-full max-w-3xl rounded-2xl border border-border/80 bg-card/75 p-3.5 sm:p-4 text-left shadow-[0_10px_34px_rgba(0,0,0,0.06)] dark:shadow-[0_14px_40px_rgba(0,0,0,0.45)] backdrop-blur-xl"
@@ -94,7 +112,10 @@ export function HeroPipeline() {
               <button
                 key={item.id}
                 type="button"
-                onClick={() => setActiveIdx(idx)}
+                onClick={() => {
+                  setActiveIdx(idx);
+                  setActiveStep(0);
+                }}
                 className={cn(
                   "relative rounded-lg px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer",
                   isActive
@@ -116,6 +137,7 @@ export function HeroPipeline() {
         </div>
 
         <div className="flex items-center gap-2 text-[11px] font-mono text-muted-foreground">
+          <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
           <Icon className={cn("size-3.5", current.accent)} />
           <span className="font-semibold text-foreground">{current.project}</span>
           <span className="hidden sm:inline">·</span>
@@ -133,34 +155,58 @@ export function HeroPipeline() {
           transition={{ duration: 0.22 }}
           className="grid grid-cols-2 gap-2 pt-3 sm:grid-cols-4"
         >
-          {current.steps.map((step, idx) => (
-            <div key={step.title} className="relative flex items-center gap-2">
-              <div className="flex flex-1 flex-col gap-0.5 rounded-xl border border-border/70 bg-background/70 px-3 py-2">
-                <div className="flex items-center justify-between gap-1">
-                  <span className="font-mono text-[10px] text-muted-foreground">
-                    0{idx + 1}
+          {current.steps.map((step, idx) => {
+            const isNodeLit = idx === activeStep;
+            return (
+              <div key={step.title} className="relative flex items-center gap-2">
+                <motion.div
+                  whileHover={{ y: -2, scale: 1.02 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 25 }}
+                  className={cn(
+                    "flex flex-1 flex-col gap-0.5 rounded-xl border bg-background/75 px-3 py-2 transition-all duration-300",
+                    isNodeLit ? current.glow : "border-border/70"
+                  )}
+                >
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="font-mono text-[10px] text-muted-foreground">
+                      0{idx + 1}
+                    </span>
+                    {idx === current.steps.length - 1 ? (
+                      <CheckCircle2 className="size-3 text-emerald-500" />
+                    ) : isNodeLit ? (
+                      <span className="size-1.5 rounded-full bg-[#3d8be8] animate-ping" />
+                    ) : null}
+                  </div>
+                  <span className="truncate text-xs font-semibold text-foreground">
+                    {step.title}
                   </span>
-                  {idx === current.steps.length - 1 ? (
-                    <CheckCircle2 className="size-3 text-emerald-500" />
-                  ) : null}
-                </div>
-                <span className="truncate text-xs font-semibold text-foreground">
-                  {step.title}
-                </span>
-                <span className="truncate text-[10px] text-muted-foreground">
-                  {step.sub}
-                </span>
+                  <span className="truncate text-[10px] text-muted-foreground">
+                    {step.sub}
+                  </span>
+                </motion.div>
+                {idx < current.steps.length - 1 ? (
+                  <motion.div
+                    animate={{
+                      x: isNodeLit ? [0, 3, 0] : 0,
+                      opacity: isNodeLit ? 1 : 0.4,
+                    }}
+                    transition={{ duration: 0.6 }}
+                    className="hidden shrink-0 sm:block"
+                  >
+                    <ArrowRight
+                      className={cn(
+                        "size-3.5",
+                        isNodeLit ? current.accent : "text-muted-foreground/60"
+                      )}
+                      aria-hidden
+                    />
+                  </motion.div>
+                ) : null}
               </div>
-              {idx < current.steps.length - 1 ? (
-                <ArrowRight
-                  className="hidden size-3.5 shrink-0 text-muted-foreground/50 sm:block"
-                  aria-hidden
-                />
-              ) : null}
-            </div>
-          ))}
+            );
+          })}
         </motion.div>
       </AnimatePresence>
-    </div>
+    </motion.div>
   );
 }

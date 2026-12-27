@@ -17,17 +17,20 @@ export function HeroSection() {
       <div className="relative z-10 flex max-w-[500px] flex-col items-center gap-4">
         {/* Avatar */}
         <BlurFade delay={BLUR_FADE_DELAY}>
-          <div className="relative overflow-hidden rounded-full border border-border/80 bg-card p-1 shadow-xl">
-            <Image
-              src={sanjaiProfile.avatarUrl}
-              alt={`${sanjaiProfile.name} — AI & Full-Stack Systems Engineer`}
-              width={256}
-              height={256}
-              priority
-              quality={95}
-              sizes="88px"
-              className="size-20 sm:size-22 rounded-full object-cover object-[center_28%]"
-            />
+          <div className="relative group">
+            <div className="absolute -inset-2 rounded-full bg-gradient-to-tr from-[#9747ff]/25 via-[#3d8be8]/20 to-emerald-500/20 blur-lg opacity-60 transition-opacity duration-500 group-hover:opacity-100 animate-pulse" />
+            <div className="relative overflow-hidden rounded-full border border-border/80 bg-card p-1 shadow-xl transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-105">
+              <Image
+                src={sanjaiProfile.avatarUrl}
+                alt={`${sanjaiProfile.name} — AI & Full-Stack Systems Engineer`}
+                width={256}
+                height={256}
+                priority
+                quality={95}
+                sizes="88px"
+                className="size-20 sm:size-22 rounded-full object-cover object-[center_28%]"
+              />
+            </div>
           </div>
         </BlurFade>
 
@@ -127,8 +130,12 @@ export function HeroSection() {
           {sanjaiProfile.metrics.map((metric) => (
             <div
               key={metric.label}
-              className="flex flex-col gap-0.5 rounded-2xl border border-border/80 bg-card/40 p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#3d8be8]/40 hover:bg-card"
+              className="group relative flex flex-col gap-0.5 overflow-hidden rounded-2xl border border-border/80 bg-card/40 p-4 transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 hover:border-[#3d8be8]/45 hover:bg-card hover:shadow-lg"
             >
+              <span
+                aria-hidden
+                className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-[#3d8be8]/60 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+              />
               <span className="font-display text-lg font-bold tracking-tight text-foreground sm:text-xl">
                 {metric.value}
               </span>

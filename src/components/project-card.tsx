@@ -3,7 +3,7 @@
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { ArrowUpRight, Github, ShieldCheck } from "lucide-react";
-import { motion, useMotionTemplate, useMotionValue } from "motion/react";
+import { motion, useMotionTemplate, useMotionValue, useSpring } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import type React from "react";
@@ -35,20 +35,46 @@ export function ProjectCard({
   const hasLinks = Boolean(live || github);
   const mouseX = useMotionValue(-200);
   const mouseY = useMotionValue(-200);
+  const rawRotateX = useMotionValue(0);
+  const rawRotateY = useMotionValue(0);
+
+  const rotateX = useSpring(rawRotateX, { stiffness: 260, damping: 24 });
+  const rotateY = useSpring(rawRotateY, { stiffness: 260, damping: 24 });
 
   function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
     const rect = e.currentTarget.getBoundingClientRect();
-    mouseX.set(e.clientX - rect.left);
-    mouseY.set(e.clientY - rect.top);
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    mouseX.set(x);
+    mouseY.set(y);
+
+    // Subtle ±2.5 deg magnetic 3D tilt
+    const nx = (x / rect.width - 0.5) * 2;
+    const ny = (y / rect.height - 0.5) * 2;
+    rawRotateY.set(nx * 2.5);
+    rawRotateX.set(-ny * 2.5);
   }
 
-  const spotlight = useMotionTemplate`radial-gradient(360px circle at ${mouseX}px ${mouseY}px, rgba(61, 139, 232, 0.12), transparent 80%)`;
+  function handleMouseLeave() {
+    rawRotateX.set(0);
+    rawRotateY.set(0);
+  }
+
+  const spotlight = useMotionTemplate`radial-gradient(360px circle at ${mouseX}px ${mouseY}px, rgba(61, 139, 232, 0.13), transparent 80%)`;
 
   return (
-    <div
+    <motion.div
       onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      style={{
+        rotateX,
+        rotateY,
+        transformPerspective: 1000,
+      }}
+      whileHover={{ y: -4 }}
+      transition={{ type: "spring", stiffness: 320, damping: 26 }}
       className={cn(
-        "group relative flex h-full flex-col overflow-hidden rounded-[22px] border border-black/[0.06] dark:border-white/[0.07] bg-card p-2.5 shadow-[0_6px_24px_rgba(0,0,0,0.06)] dark:shadow-[0_10px_30px_rgba(0,0,0,0.35)] transition-all duration-300 hover:-translate-y-1 hover:border-[#3d8be8]/45 hover:shadow-[0_16px_36px_rgba(0,0,0,0.12)] dark:hover:shadow-[0_18px_40px_rgba(0,0,0,0.5)]",
+        "group relative flex h-full flex-col overflow-hidden rounded-[22px] border border-black/[0.06] dark:border-white/[0.07] bg-card p-2.5 shadow-[0_6px_24px_rgba(0,0,0,0.06)] dark:shadow-[0_10px_30px_rgba(0,0,0,0.35)] transition-colors duration-300 hover:border-[#3d8be8]/45 hover:shadow-[0_18px_40px_rgba(0,0,0,0.12)] dark:hover:shadow-[0_20px_44px_rgba(0,0,0,0.55)]",
         className
       )}
     >
@@ -66,7 +92,7 @@ export function ProjectCard({
             fill
             quality={95}
             sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-            className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+            className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04]"
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center bg-linear-to-br from-primary/10 via-muted to-background">
@@ -85,7 +111,7 @@ export function ProjectCard({
               rel="noopener noreferrer"
               aria-label={`${title} live demo`}
               onClick={(e) => e.stopPropagation()}
-              className="flex size-8 items-center justify-center rounded-full border border-white/20 bg-black/60 text-white backdrop-blur-md transition-all hover:bg-[#1f8bff] hover:border-[#5fc3ff]"
+              className="flex size-8 items-center justify-center rounded-full border border-white/20 bg-black/60 text-white backdrop-blur-md transition-all hover:scale-105 hover:bg-[#1f8bff] hover:border-[#5fc3ff]"
             >
               <ArrowUpRight className="size-4" aria-hidden />
             </Link>
@@ -97,7 +123,7 @@ export function ProjectCard({
               rel="noopener noreferrer"
               aria-label={`${title} source code`}
               onClick={(e) => e.stopPropagation()}
-              className="flex size-8 items-center justify-center rounded-full border border-white/20 bg-black/60 text-white backdrop-blur-md transition-all hover:bg-black/90 hover:border-white/40"
+              className="flex size-8 items-center justify-center rounded-full border border-white/20 bg-black/60 text-white backdrop-blur-md transition-all hover:scale-105 hover:bg-black/90 hover:border-white/40"
             >
               <Github className="size-4" aria-hidden />
             </Link>
@@ -164,6 +190,6 @@ export function ProjectCard({
           ) : null}
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }
