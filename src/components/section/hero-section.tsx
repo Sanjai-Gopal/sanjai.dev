@@ -1,6 +1,6 @@
 import BlurFade from "@/components/magicui/blur-fade";
 import { sanjaiProfile } from "@/data/sanjai-profile";
-import { ArrowUpRight, FileText } from "lucide-react";
+import { ArrowUpRight, Award, BrainCircuit, FileText, Sparkles, Trophy } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -85,22 +85,43 @@ export function HeroSection() {
         </BlurFade>
       </div>
 
-      {/* Unified Minimalist Credentials Strip (Clean, Zero Dock Overlap) */}
+      {/* Attractive Executive Credentials Bar */}
       <BlurFade delay={BLUR_FADE_DELAY * 6} className="w-full max-w-4xl">
-        <div className="grid grid-cols-2 divide-y divide-border/60 rounded-2xl border border-border/80 bg-card/60 backdrop-blur-sm sm:grid-cols-4 sm:divide-x sm:divide-y-0">
-          {sanjaiProfile.metrics.map((metric) => (
-            <div
-              key={metric.label}
-              className="flex flex-col gap-0.5 px-4 py-3.5 text-left transition-colors hover:bg-secondary/40 first:rounded-tl-2xl last:rounded-br-2xl sm:first:rounded-l-2xl sm:last:rounded-r-2xl"
-            >
-              <span className="font-display text-base sm:text-lg font-bold tracking-tight text-foreground">
-                {metric.value}
-              </span>
-              <span className="text-xs font-medium text-foreground/85">
-                {metric.label}
-              </span>
-            </div>
-          ))}
+        <div className="grid grid-cols-2 divide-y divide-border/60 overflow-hidden rounded-2xl border border-black/[0.07] dark:border-white/[0.08] bg-card/85 shadow-[0_8px_30px_rgba(0,0,0,0.05)] dark:shadow-[0_12px_36px_rgba(0,0,0,0.4)] backdrop-blur-md sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+          {sanjaiProfile.metrics.map((metric, idx) => {
+            const icons = [Trophy, Sparkles, Award, BrainCircuit];
+            const styles = [
+              "bg-amber-500/12 text-amber-500 group-hover:bg-amber-500/20",
+              "bg-[#3d8be8]/12 text-[#3d8be8] group-hover:bg-[#3d8be8]/20",
+              "bg-emerald-500/12 text-emerald-500 group-hover:bg-emerald-500/20",
+              "bg-[#9747ff]/12 text-[#9747ff] dark:text-[#b088ff] group-hover:bg-[#9747ff]/20",
+            ];
+            const Icon = icons[idx % icons.length];
+            return (
+              <div
+                key={metric.label}
+                className="group relative flex items-center gap-3 px-4 py-4 text-left transition-colors duration-200 hover:bg-secondary/45"
+              >
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-[#3d8be8]/50 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                />
+                <span
+                  className={`flex size-9 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-110 ${styles[idx % styles.length]}`}
+                >
+                  <Icon className="size-4" aria-hidden />
+                </span>
+                <div className="flex min-w-0 flex-col">
+                  <span className="font-display text-sm sm:text-base font-bold tracking-tight text-foreground">
+                    {metric.value}
+                  </span>
+                  <span className="truncate text-[11px] font-medium text-muted-foreground">
+                    {metric.label}
+                  </span>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </BlurFade>
     </section>
