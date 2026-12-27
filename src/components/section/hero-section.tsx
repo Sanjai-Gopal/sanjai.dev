@@ -1,4 +1,5 @@
 import BlurFade from "@/components/magicui/blur-fade";
+import { HeroAmbientCards } from "@/components/hero-ambient-cards";
 import { sanjaiProfile } from "@/data/sanjai-profile";
 import { Download } from "lucide-react";
 import Image from "next/image";
@@ -12,8 +13,9 @@ export function HeroSection() {
       id="hero"
       className="relative flex min-h-[84vh] flex-col items-center justify-center gap-12 py-12 text-center"
     >
+      <HeroAmbientCards />
       {/* Pure Quentin Brivet-style Centered Editorial Stack */}
-      <div className="flex max-w-[480px] flex-col items-center gap-5">
+      <div className="relative z-10 flex max-w-[480px] flex-col items-center gap-5">
         {/* Avatar */}
         <BlurFade delay={BLUR_FADE_DELAY}>
           <div className="relative overflow-hidden rounded-full border border-border/80 bg-card p-1 shadow-xl">

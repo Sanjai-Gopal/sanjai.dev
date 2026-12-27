@@ -3,8 +3,10 @@
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { ArrowUpRight, Github, ShieldCheck } from "lucide-react";
+import { motion, useMotionTemplate, useMotionValue } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
+import type React from "react";
 
 interface ProjectCardProps {
   title: string;
@@ -31,14 +33,30 @@ export function ProjectCard({
   className,
 }: ProjectCardProps) {
   const hasLinks = Boolean(live || github);
+  const mouseX = useMotionValue(-200);
+  const mouseY = useMotionValue(-200);
+
+  function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
+    const rect = e.currentTarget.getBoundingClientRect();
+    mouseX.set(e.clientX - rect.left);
+    mouseY.set(e.clientY - rect.top);
+  }
+
+  const spotlight = useMotionTemplate`radial-gradient(360px circle at ${mouseX}px ${mouseY}px, rgba(61, 139, 232, 0.12), transparent 80%)`;
 
   return (
     <div
+      onMouseMove={handleMouseMove}
       className={cn(
-        "group flex h-full flex-col overflow-hidden rounded-[22px] border border-black/[0.06] dark:border-white/[0.07] bg-card p-2.5 shadow-[0_6px_24px_rgba(0,0,0,0.06)] dark:shadow-[0_10px_30px_rgba(0,0,0,0.35)] transition-all duration-300 hover:-translate-y-1 hover:border-[#3d8be8]/40 hover:shadow-[0_16px_36px_rgba(0,0,0,0.12)] dark:hover:shadow-[0_18px_40px_rgba(0,0,0,0.5)]",
+        "group relative flex h-full flex-col overflow-hidden rounded-[22px] border border-black/[0.06] dark:border-white/[0.07] bg-card p-2.5 shadow-[0_6px_24px_rgba(0,0,0,0.06)] dark:shadow-[0_10px_30px_rgba(0,0,0,0.35)] transition-all duration-300 hover:-translate-y-1 hover:border-[#3d8be8]/45 hover:shadow-[0_16px_36px_rgba(0,0,0,0.12)] dark:hover:shadow-[0_18px_40px_rgba(0,0,0,0.5)]",
         className
       )}
     >
+      <motion.div
+        aria-hidden
+        style={{ background: spotlight }}
+        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+      />
       {/* Inset Rounded Thumbnail (Quentin Brivet card anatomy) */}
       <div className="relative aspect-video shrink-0 overflow-hidden rounded-[14px] bg-muted">
         {image ? (
