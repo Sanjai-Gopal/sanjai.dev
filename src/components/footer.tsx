@@ -1,6 +1,7 @@
 import { Icons } from "@/components/icons";
 import { sanjaiProfile } from "@/data/sanjai-profile";
 import { Globe, Mail } from "lucide-react";
+import Link from "next/link";
 
 const footerLinks = [
   {
@@ -63,12 +64,12 @@ export function Footer() {
         <div className="flex flex-wrap items-center justify-center gap-3 text-xs text-muted-foreground">
           <span>© {new Date().getFullYear()} Sanjai</span>
           <span>·</span>
-          <a
-            href="#resume"
+          <Link
+            href="/resume"
             className="underline decoration-dotted underline-offset-4 transition-colors hover:text-foreground"
           >
             View ATS Resume
-          </a>
+          </Link>
         </div>
       </div>
     </footer>

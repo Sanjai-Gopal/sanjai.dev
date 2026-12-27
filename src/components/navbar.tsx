@@ -11,19 +11,21 @@ import { cn } from "@/lib/utils";
 import { MessageSquare, MousePointer2, Sparkles } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect } from "react";
 
-const dockSections = [
-  { id: "hero", label: "Home", href: "#" },
-  { id: "projects", label: "Works", href: "#projects" },
-  { id: "about", label: "About", href: "#about" },
-  { id: "achievements", label: "Honors", href: "#achievements" },
-  { id: "resume", label: "Resume", href: "#resume" },
-  { id: "contact", label: "Contact", href: "#contact" },
+const dockRoutes = [
+  { href: "/", label: "Home" },
+  { href: "/projects", label: "Works" },
+  { href: "/about", label: "About" },
+  { href: "/honors", label: "Honors" },
+  { href: "/resume", label: "Resume" },
+  { href: "/contact", label: "Contact" },
 ] as const;
 
 export default function Navbar() {
-  const [activeDock, setActiveDock] = useState<string>("hero");
+  const pathname = usePathname();
   const { resolvedTheme, setTheme } = useTheme();
   const { agentsActive, stopAgents, tool, setTool } = useAgentPlayground();
 
@@ -47,42 +49,17 @@ export default function Navbar() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [resolvedTheme, setTheme]);
 
-  // Smooth scroll-synced active section indicator for the Floating Dock
-  useEffect(() => {
-    const ids = dockSections.map((s) => s.id);
-    const elements = ids
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => Boolean(el));
-
-    if (elements.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible.length > 0) {
-          setActiveDock(visible[0].target.id);
-        }
-      },
-      { rootMargin: "-25% 0px -45% 0px", threshold: [0.1, 0.35, 0.6] }
-    );
-
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <>
-      {/* Quentin Brivet-style Top-Right Minimal Theme Toggle (No Top Navbar) */}
+      {/* Top-Right Minimal Theme Toggle */}
       <div className="fixed right-5 top-5 z-40">
         <ModeToggle className="size-9 rounded-xl border border-border/80 bg-card/90 text-foreground shadow-sm backdrop-blur-md hover:bg-card" />
       </div>
 
-      {/* Quentin Brivet-style Always-Dark Floating Bottom Dock */}
+      {/* Always-Dark Floating Bottom Dock with Multi-Page Routing */}
       <aside
         aria-label="Navigation Dock"
-        className="pointer-events-none fixed inset-x-0 bottom-5 z-40 flex flex-col items-center gap-2 px-4"
+        className="pointer-events-none fixed inset-x-0 bottom-5 z-40 flex flex-col items-center gap-2 px-3"
       >
         <AnimatePresence>
           {agentsActive ? (
@@ -106,17 +83,15 @@ export default function Navbar() {
         </AnimatePresence>
 
         <nav className="pointer-events-auto flex items-center gap-1 rounded-2xl border border-white/10 bg-[#2c2c2c] p-1 text-white shadow-[0_12px_32px_rgba(0,0,0,0.35)]">
-          {/* Section Switcher with Sliding White Pill */}
           <div className="flex items-center gap-0.5">
-            {dockSections.map((section) => {
-              const isActive = activeDock === section.id;
+            {dockRoutes.map((route) => {
+              const isActive = pathname === route.href;
               return (
-                <a
-                  key={section.id}
-                  href={section.href}
-                  onClick={() => setActiveDock(section.id)}
+                <Link
+                  key={route.href}
+                  href={route.href}
                   className={cn(
-                    "relative rounded-xl px-3 py-1.5 text-xs font-medium transition-colors",
+                    "relative rounded-xl px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-medium transition-colors",
                     isActive ? "text-[#0d0d0d]" : "text-[#a6a6a6] hover:text-white"
                   )}
                 >
@@ -127,16 +102,16 @@ export default function Navbar() {
                       className="absolute inset-0 rounded-xl bg-white shadow-xs"
                     />
                   ) : null}
-                  <span className="relative z-10">{section.label}</span>
-                </a>
+                  <span className="relative z-10">{route.label}</span>
+                </Link>
               );
             })}
           </div>
 
-          <div className="mx-1 h-5 w-px bg-[#3a3a3a]" />
+          <div className="mx-0.5 hidden h-5 w-px bg-[#3a3a3a] sm:block" />
 
-          {/* Figma-style Pointer (V) & Comment (C) Tool Switcher */}
-          <div className="flex items-center gap-0.5">
+          {/* Pointer (V) & Comment (C) Tool Switcher */}
+          <div className="hidden items-center gap-0.5 sm:flex">
             <Tooltip>
               <TooltipTrigger asChild>
                 <button

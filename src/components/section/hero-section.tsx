@@ -71,20 +71,20 @@ export function HeroSection() {
         <BlurFade delay={BLUR_FADE_DELAY * 5}>
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
             <Link
-              href="#contact"
+              href="/contact"
               className="btn-glossy-light inline-flex h-10 items-center justify-center rounded-full px-5 text-xs sm:text-sm font-semibold cursor-pointer active:scale-[0.97]"
             >
               Get in touch
             </Link>
             <Link
-              href="#projects"
+              href="/projects"
               className="btn-glossy-blue inline-flex h-10 items-center justify-center rounded-full px-6 text-xs sm:text-sm font-semibold cursor-pointer active:scale-[0.97]"
             >
               Works
             </Link>
             <Link
-              href="#resume"
-              aria-label="View Resume on Website"
+              href="/resume"
+              aria-label="Open Resume Page"
               className="inline-flex h-10 items-center gap-1.5 rounded-full border border-border bg-card/70 px-4 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
             >
               <FileText className="size-3.5" aria-hidden />

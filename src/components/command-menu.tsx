@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 import { sanjaiProfile } from "@/data/sanjai-profile";
 import { useTheme } from "next-themes";
+import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 
 interface CommandItem {
@@ -44,6 +45,7 @@ export function CommandMenu() {
   const [query, setQuery] = useState("");
   const [copied, setCopied] = useState(false);
   const { theme, setTheme } = useTheme();
+  const router = useRouter();
 
   // Keyboard shortcut listener (Cmd+K / Ctrl+K)
   useEffect(() => {
@@ -66,22 +68,22 @@ export function CommandMenu() {
       {
         id: "nav-home",
         title: "Home",
-        description: "Back to top",
+        description: "Back to home",
         category: "Navigation",
         icon: Home,
         action: () => {
-          window.scrollTo({ top: 0, behavior: "smooth" });
+          router.push("/");
           setOpen(false);
         },
       },
       {
         id: "nav-about",
         title: "About",
-        description: "Education, background and snapshot",
+        description: "Education, background, skills & consulting",
         category: "Navigation",
         icon: User,
         action: () => {
-          document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
+          router.push("/about");
           setOpen(false);
         },
       },
@@ -92,7 +94,7 @@ export function CommandMenu() {
         category: "Navigation",
         icon: Layers,
         action: () => {
-          document.getElementById("skills")?.scrollIntoView({ behavior: "smooth" });
+          router.push("/about#skills");
           setOpen(false);
         },
       },
@@ -103,7 +105,7 @@ export function CommandMenu() {
         category: "Navigation",
         icon: Briefcase,
         action: () => {
-          document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
+          router.push("/projects");
           setOpen(false);
         },
       },
@@ -114,29 +116,29 @@ export function CommandMenu() {
         category: "Navigation",
         icon: BookOpen,
         action: () => {
-          document.getElementById("certifications")?.scrollIntoView({ behavior: "smooth" });
+          router.push("/honors#certifications");
           setOpen(false);
         },
       },
       {
         id: "nav-achievements",
-        title: "Achievements",
-        description: "Hackathon wins and national awards",
+        title: "Honors & Achievements",
+        description: "1st Prize Secfoo, Kolkata 1.0 Finalist, IEEE GDTQW & BIS",
         category: "Navigation",
         icon: Award,
         action: () => {
-          document.getElementById("achievements")?.scrollIntoView({ behavior: "smooth" });
+          router.push("/honors");
           setOpen(false);
         },
       },
       {
-        id: "nav-freelancing",
-        title: "Freelancing",
-        description: "Services and hire options",
+        id: "nav-resume",
+        title: "Resume",
+        description: "Open interactive ATS-optimized resume",
         category: "Navigation",
         icon: Sparkles,
         action: () => {
-          document.getElementById("freelancing")?.scrollIntoView({ behavior: "smooth" });
+          router.push("/resume");
           setOpen(false);
         },
       },
@@ -147,7 +149,7 @@ export function CommandMenu() {
         category: "Navigation",
         icon: GraduationCap,
         action: () => {
-          document.getElementById("education")?.scrollIntoView({ behavior: "smooth" });
+          router.push("/about#education");
           setOpen(false);
         },
       },
@@ -158,7 +160,7 @@ export function CommandMenu() {
         category: "Navigation",
         icon: Mail,
         action: () => {
-          document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+          router.push("/contact");
           setOpen(false);
         },
       },
