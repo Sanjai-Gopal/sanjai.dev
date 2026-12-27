@@ -1,5 +1,4 @@
 import BlurFade from "@/components/magicui/blur-fade";
-import { HeroPipeline } from "@/components/hero-pipeline";
 import { HeroWordCycler } from "@/components/hero-word-cycler";
 import { sanjaiProfile } from "@/data/sanjai-profile";
 import { FileText } from "lucide-react";
@@ -95,13 +94,8 @@ export function HeroSection() {
         </BlurFade>
       </div>
 
-      {/* Interactive Live Architecture Strip */}
-      <BlurFade delay={BLUR_FADE_DELAY * 6} className="w-full flex justify-center">
-        <HeroPipeline />
-      </BlurFade>
-
       {/* Minimalist 4-Metric Strip */}
-      <BlurFade delay={BLUR_FADE_DELAY * 7} className="w-full max-w-4xl">
+      <BlurFade delay={BLUR_FADE_DELAY * 6} className="w-full max-w-4xl">
         <div className="grid grid-cols-2 gap-3 pt-4 sm:grid-cols-4 border-t border-border/60 text-left">
           {sanjaiProfile.metrics.map((metric) => (
             <div
