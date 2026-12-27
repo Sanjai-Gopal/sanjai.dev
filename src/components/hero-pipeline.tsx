@@ -136,12 +136,10 @@ export function HeroPipeline() {
           })}
         </div>
 
-        <div className="flex items-center gap-2 text-[11px] font-mono text-muted-foreground">
+        <div className="flex items-center gap-2 text-[11px] font-medium text-muted-foreground">
           <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
           <Icon className={cn("size-3.5", current.accent)} />
           <span className="font-semibold text-foreground">{current.project}</span>
-          <span className="hidden sm:inline">·</span>
-          <span className="hidden sm:inline">{current.metric}</span>
         </div>
       </div>
 

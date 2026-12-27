@@ -11,16 +11,19 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { sanjaiProfile } from "@/data/sanjai-profile";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
-import { GeistSans } from "geist/font/sans";
+import { Plus_Jakarta_Sans, Outfit } from "next/font/google";
 import { GeistMono } from "geist/font/mono";
-import { Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
 
-const geist = GeistSans;
-const geistMono = GeistMono;
-const bricolage = Bricolage_Grotesque({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-bricolage",
+  variable: "--font-jakarta",
+  display: "swap",
+});
+const geistMono = GeistMono;
+const outfit = Outfit({
+  subsets: ["latin"],
+  variable: "--font-outfit",
   display: "swap",
 });
 
@@ -187,10 +190,11 @@ export default function RootLayout({
       </head>
       <body
         className={cn(
-          "min-h-screen bg-background font-sans antialiased relative selection:bg-emerald-500/20 selection:text-emerald-400",
-          geist.variable,
+          "min-h-screen bg-background font-sans antialiased relative selection:bg-[#3d8be8]/20 selection:text-[#3d8be8]",
+          plusJakarta.className,
+          plusJakarta.variable,
           geistMono.variable,
-          bricolage.variable
+          outfit.variable
         )}
       >
         <script
