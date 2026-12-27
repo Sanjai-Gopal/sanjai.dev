@@ -213,9 +213,9 @@ export default function RootLayout({
             <TooltipProvider delayDuration={0}>
               <AgentPlaygroundProvider>
                 <CanvasEffects />
-                {/* Subtle executive top ambient glow */}
+                {/* Subtle executive top ambient glow (balanced for both light & dark) */}
                 <div
-                  className="pointer-events-none fixed inset-x-0 top-0 z-0 h-[480px] bg-gradient-to-b from-primary/[0.04] via-transparent to-transparent"
+                  className="pointer-events-none fixed inset-x-0 top-0 z-0 h-[520px] bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(61,139,232,0.10),transparent)] dark:bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(61,139,232,0.12),transparent)]"
                   aria-hidden
                 />
                 <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-24 sm:pt-12">
