@@ -44,25 +44,26 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --radius: 0.75rem;
+  --background: #ffffff;
+  --foreground: #0d0d0d;
+  --card: #ffffff;
+  --card-foreground: #0d0d0d;
+  --popover: #ffffff;
+  --popover-foreground: #0d0d0d;
+  --primary: #0d0d0d;
+  --primary-foreground: #ffffff;
+  --secondary: #f5f5f7;
+  --secondary-foreground: #0d0d0d;
+  --muted: #f1f1f3;
+  --muted-foreground: #6b6b6b;
+  --accent: #3d8be8;
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --border: #ececec;
+  --input: #e5e5e7;
+  --ring: #3d8be8;
+  --figma-purple: #9747ff;
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -79,24 +80,25 @@
 }
 
 .dark {
-  --background: oklch(0.12 0.005 260);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.15 0.005 260);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.15 0.005 260);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.985 0 0);
-  --primary-foreground: oklch(0.12 0.005 260);
-  --secondary: oklch(0.18 0.005 260);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.18 0.005 260);
-  --muted-foreground: oklch(0.65 0 0);
-  --accent: oklch(0.18 0.005 260);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 12%);
-  --ring: oklch(0.556 0 0);
+  --background: #0e0e10;
+  --foreground: #f2f2f3;
+  --card: #1b1b1f;
+  --card-foreground: #f2f2f3;
+  --popover: #1b1b1f;
+  --popover-foreground: #f2f2f3;
+  --primary: #f2f2f3;
+  --primary-foreground: #0e0e10;
+  --secondary: #1c1c20;
+  --secondary-foreground: #f2f2f3;
+  --muted: #1c1c20;
+  --muted-foreground: #9a9a9a;
+  --accent: #4c9bff;
+  --accent-foreground: #ffffff;
+  --destructive: #f87171;
+  --border: #232328;
+  --input: #2a2a30;
+  --ring: #4c9bff;
+  --figma-purple: #b088ff;
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
@@ -146,6 +148,49 @@
 
   ::-webkit-scrollbar-thumb:hover {
     background: color-mix(in oklch, var(--foreground) 35%, transparent);
+  }
+
+  /* Quentin Brivet-inspired tactile gloss & Figma canvas utilities */
+  .btn-glossy-blue {
+    background: linear-gradient(180deg, #5fc3ff 0%, #1f8bff 55%, #1279ff 100%);
+    color: #ffffff;
+    box-shadow:
+      0 8px 22px -4px rgba(18, 121, 255, 0.45),
+      0 2px 6px -1px rgba(18, 121, 255, 0.25),
+      inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, filter 0.2s ease;
+  }
+
+  .btn-glossy-blue:hover {
+    transform: translateY(-1.5px);
+    filter: brightness(1.04);
+    box-shadow:
+      0 12px 26px -4px rgba(18, 121, 255, 0.55),
+      0 4px 10px -1px rgba(18, 121, 255, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  }
+
+  .btn-glossy-light {
+    background: linear-gradient(180deg, #ffffff 0%, #ececee 100%);
+    color: #0d0d0d;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow:
+      0 4px 14px -2px rgba(0, 0, 0, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+  }
+
+  .dark .btn-glossy-light {
+    background: linear-gradient(180deg, #2a2a30 0%, #1c1c20 100%);
+    color: #f2f2f3;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow:
+      0 6px 18px -4px rgba(0, 0, 0, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+
+  .btn-glossy-light:hover {
+    transform: translateY(-1.5px);
   }
 
   @media (prefers-reduced-motion: reduce) {

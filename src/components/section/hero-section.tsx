@@ -1,15 +1,8 @@
 import BlurFade from "@/components/magicui/blur-fade";
-import { buttonVariants } from "@/components/ui/button";
 import { CopyEmailButton } from "@/components/copy-email-button";
 import { LiveStatusPill } from "@/components/live-status-pill";
 import { sanjaiProfile } from "@/data/sanjai-profile";
-import { cn } from "@/lib/utils";
-import {
-  ArrowDown,
-  Download,
-  Github,
-  Linkedin,
-} from "lucide-react";
+import { ArrowDown, Download, Github, Linkedin } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -17,131 +10,130 @@ const BLUR_FADE_DELAY = 0.04;
 
 export function HeroSection() {
   return (
-    <section id="hero" className="relative flex flex-col gap-8 pt-4 sm:pt-6">
-      <div className="grid grid-cols-1 gap-8 md:grid-cols-[1fr_auto] md:items-center">
-        {/* Left Column: Headline, Bio, Actions */}
-        <div className="flex flex-col gap-5">
-          <BlurFade delay={BLUR_FADE_DELAY}>
-            <LiveStatusPill />
-          </BlurFade>
+    <section id="hero" className="relative flex flex-col items-center gap-8 pt-6 sm:pt-10 text-center">
+      {/* Centered Editorial Stack (Quentin Brivet-inspired canvas) */}
+      <div className="flex max-w-2xl flex-col items-center gap-5">
+        <BlurFade delay={BLUR_FADE_DELAY}>
+          <LiveStatusPill />
+        </BlurFade>
 
-          <div className="flex flex-col gap-2">
-            <BlurFade delay={BLUR_FADE_DELAY * 2}>
-              <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl text-foreground">
-                {sanjaiProfile.name}
-              </h1>
-            </BlurFade>
-
-            <BlurFade delay={BLUR_FADE_DELAY * 3}>
-              <p className="text-xl sm:text-2xl font-semibold text-foreground/85 tracking-tight">
-                AI & Full-Stack Systems Engineer
-              </p>
-            </BlurFade>
-          </div>
-
-          <BlurFade delay={BLUR_FADE_DELAY * 4}>
-            <p className="max-w-xl text-pretty text-sm leading-relaxed text-muted-foreground sm:text-base">
-              {sanjaiProfile.heroDescription}
-            </p>
-          </BlurFade>
-
-          <BlurFade delay={BLUR_FADE_DELAY * 5}>
-            <div className="flex flex-wrap items-center gap-3">
-              <Link
-                href="#projects"
-                className={cn(
-                  buttonVariants({ size: "default" }),
-                  "group cursor-pointer gap-2 h-10 px-5 text-xs sm:text-sm font-semibold shadow-sm transition-all hover:opacity-95"
-                )}
-              >
-                View Projects
-                <ArrowDown
-                  className="size-4 transition-transform group-hover:translate-y-0.5"
-                  aria-hidden
-                />
-              </Link>
-              <Link
-                href={sanjaiProfile.resumeUrl}
-                download
-                className={cn(
-                  buttonVariants({ variant: "outline", size: "default" }),
-                  "cursor-pointer gap-2 border-border/80 bg-background hover:bg-muted h-10 px-4 text-xs sm:text-sm font-medium"
-                )}
-              >
-                <Download className="size-4" aria-hidden />
-                Resume
-              </Link>
-              <CopyEmailButton email={sanjaiProfile.email} />
-              <div className="flex items-center gap-1 border-l border-border/60 pl-2">
-                <Link
-                  href={sanjaiProfile.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="GitHub Profile"
-                  className={cn(
-                    buttonVariants({ variant: "ghost", size: "icon" }),
-                    "size-9 cursor-pointer text-muted-foreground hover:text-foreground"
-                  )}
-                >
-                  <Github className="size-4 sm:size-5" aria-hidden />
-                </Link>
-                <Link
-                  href={sanjaiProfile.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn Profile"
-                  className={cn(
-                    buttonVariants({ variant: "ghost", size: "icon" }),
-                    "size-9 cursor-pointer text-muted-foreground hover:text-foreground"
-                  )}
-                >
-                  <Linkedin className="size-4 sm:size-5" aria-hidden />
-                </Link>
-              </div>
-            </div>
-          </BlurFade>
-        </div>
-
-        {/* Right Column: Profile Picture with Subtle Ambient Halo */}
-        <BlurFade
-          delay={BLUR_FADE_DELAY * 4}
-          className="justify-self-start md:justify-self-center"
-        >
+        {/* Avatar */}
+        <BlurFade delay={BLUR_FADE_DELAY * 2}>
           <div className="relative group">
-            {/* Ambient executive glow */}
-            <div className="absolute -inset-1.5 rounded-full bg-gradient-to-tr from-emerald-500/25 via-sky-500/10 to-transparent blur-lg opacity-70 transition-opacity duration-300 group-hover:opacity-100" />
-            
-            <div className="relative overflow-hidden rounded-full border border-border/80 bg-card p-1.5 shadow-2xl ring-1 ring-border/50">
+            <div className="absolute -inset-2 rounded-full bg-gradient-to-tr from-[#9747ff]/25 via-[#3d8be8]/20 to-emerald-500/20 blur-xl opacity-75 transition-opacity duration-500 group-hover:opacity-100" />
+            <div className="relative overflow-hidden rounded-full border border-border/80 bg-card p-1 shadow-2xl">
               <Image
                 src={sanjaiProfile.avatarUrl}
-                alt={`${sanjaiProfile.name} — AI & Full Stack Developer`}
-                width={640}
-                height={640}
+                alt={`${sanjaiProfile.name} — AI & Full-Stack Systems Engineer`}
+                width={320}
+                height={320}
                 priority
                 quality={95}
-                sizes="(max-width: 768px) 240px, 320px"
-                className="size-48 rounded-full object-cover object-[center_28%] sm:size-56 md:size-64 lg:size-72"
+                sizes="128px"
+                className="size-24 sm:size-28 rounded-full object-cover object-[center_28%]"
               />
             </div>
-
-            {/* Active engineering badge */}
-            <div className="absolute bottom-2 right-3 flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-background/95 px-3 py-0.5 text-[11px] font-mono font-medium text-emerald-400 shadow-md backdrop-blur-md">
+            <div className="absolute -bottom-1 -right-1 flex items-center gap-1 rounded-full border border-emerald-500/35 bg-background/95 px-2.5 py-0.5 text-[10px] font-mono font-semibold text-emerald-500 shadow-md backdrop-blur-md">
               <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
               <span>ACTIVE</span>
             </div>
           </div>
         </BlurFade>
+
+        {/* Figma-style Selection Bounding Box around Name */}
+        <BlurFade delay={BLUR_FADE_DELAY * 3}>
+          <div className="flex flex-wrap items-center justify-center gap-2.5 text-xl sm:text-2xl font-medium tracking-tight text-muted-foreground">
+            <span>I&apos;m</span>
+            <span className="relative inline-flex items-center border-[1.5px] border-[#9747ff] dark:border-[#b088ff] px-3 py-0.5 font-display font-bold text-foreground">
+              {/* 4 Figma corner resize handles */}
+              <span className="absolute -left-1 -top-1 size-2 border-[1.5px] border-[#9747ff] dark:border-[#b088ff] bg-background" />
+              <span className="absolute -right-1 -top-1 size-2 border-[1.5px] border-[#9747ff] dark:border-[#b088ff] bg-background" />
+              <span className="absolute -bottom-1 -left-1 size-2 border-[1.5px] border-[#9747ff] dark:border-[#b088ff] bg-background" />
+              <span className="absolute -bottom-1 -right-1 size-2 border-[1.5px] border-[#9747ff] dark:border-[#b088ff] bg-background" />
+              {sanjaiProfile.name}
+            </span>
+            <span className="text-base sm:text-lg">·</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1 text-xs sm:text-sm font-semibold text-foreground shadow-xs">
+              <span className="size-1.5 rounded-full bg-[#3d8be8]" />
+              SKCET · 9.0 CGPA
+            </span>
+          </div>
+        </BlurFade>
+
+        {/* Bold Editorial Statement */}
+        <BlurFade delay={BLUR_FADE_DELAY * 4}>
+          <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-[-0.03em] leading-[1.1] text-foreground text-balance">
+            I architect autonomous AI agents &amp; ship full-stack systems.
+          </h1>
+        </BlurFade>
+
+        <BlurFade delay={BLUR_FADE_DELAY * 5}>
+          <p className="max-w-xl text-pretty text-sm sm:text-base leading-relaxed text-muted-foreground">
+            {sanjaiProfile.heroDescription}
+          </p>
+        </BlurFade>
+
+        {/* Tactile Glossy Pill CTAs */}
+        <BlurFade delay={BLUR_FADE_DELAY * 6}>
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+            <Link
+              href="#projects"
+              className="btn-glossy-blue inline-flex h-11 items-center gap-2 rounded-full px-6 text-sm font-semibold cursor-pointer"
+            >
+              <span>View Works</span>
+              <ArrowDown className="size-4" aria-hidden />
+            </Link>
+            <Link
+              href={sanjaiProfile.resumeUrl}
+              download
+              className="btn-glossy-light inline-flex h-11 items-center gap-2 rounded-full px-6 text-sm font-semibold cursor-pointer"
+            >
+              <Download className="size-4" aria-hidden />
+              <span>Resume (ATS)</span>
+            </Link>
+          </div>
+
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-3 text-xs text-muted-foreground">
+            <CopyEmailButton email={sanjaiProfile.email} />
+            <Link
+              href={sanjaiProfile.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub Profile"
+              className="inline-flex size-8 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <Github className="size-4" aria-hidden />
+            </Link>
+            <Link
+              href={sanjaiProfile.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn Profile"
+              className="inline-flex size-8 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <Linkedin className="size-4" aria-hidden />
+            </Link>
+          </div>
+
+          <p className="mt-3 text-[11px] text-muted-foreground/80">
+            Press{" "}
+            <kbd className="inline-flex items-center justify-center rounded border border-border bg-card px-1.5 py-0.5 font-mono text-[10px] font-semibold text-foreground shadow-2xs">
+              D
+            </kbd>{" "}
+            to toggle dark mode
+          </p>
+        </BlurFade>
       </div>
 
-      {/* Key Metric Highlights — Minimalist Executive Bar */}
-      <BlurFade delay={BLUR_FADE_DELAY * 6}>
-        <div className="grid grid-cols-2 gap-3 pt-4 sm:grid-cols-4 border-t border-border/60">
+      {/* Key Metric Highlights — Crisp Minimalist Bar */}
+      <BlurFade delay={BLUR_FADE_DELAY * 7} className="w-full">
+        <div className="grid grid-cols-2 gap-3 pt-6 sm:grid-cols-4 border-t border-border/70 text-left">
           {sanjaiProfile.metrics.map((metric) => (
             <div
               key={metric.label}
-              className="flex flex-col gap-0.5 rounded-xl border border-border/60 bg-card/40 p-3.5 transition-all duration-200 hover:border-emerald-500/30 hover:bg-card/70 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-emerald-500/5"
+              className="flex flex-col gap-0.5 rounded-2xl border border-border bg-card/60 p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#3d8be8]/40 hover:shadow-lg"
             >
-              <span className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+              <span className="font-display text-xl font-bold tracking-tight text-foreground sm:text-2xl">
                 {metric.value}
               </span>
               <span className="text-xs font-semibold text-foreground/90">

@@ -9,9 +9,11 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { sanjaiProfile } from "@/data/sanjai-profile";
-import { Globe, Home, Mail, Menu, X } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { Mail, Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { useState } from "react";
+import { useTheme } from "next-themes";
+import { useEffect, useState } from "react";
 
 const navLinks = [
   { label: "Home", href: "#" },
@@ -24,13 +26,14 @@ const navLinks = [
   { label: "Contact", href: "#contact" },
 ];
 
-const dockItems = [
-  {
-    label: "Home",
-    icon: Home,
-    href: "#",
-    external: false,
-  },
+const dockSections = [
+  { id: "home", label: "Home", href: "#" },
+  { id: "works", label: "Works", href: "#projects" },
+  { id: "about", label: "About", href: "#about" },
+  { id: "honors", label: "Honors", href: "#achievements" },
+] as const;
+
+const dockSocials = [
   {
     label: "GitHub",
     icon: Icons.github,
@@ -49,43 +52,57 @@ const dockItems = [
     href: `mailto:${sanjaiProfile.email}`,
     external: false,
   },
-  {
-    label: "Website",
-    icon: Globe,
-    href: sanjaiProfile.url,
-    external: true,
-  },
 ];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [activeDock, setActiveDock] = useState<string>("home");
+  const { resolvedTheme, setTheme } = useTheme();
+
+  // Keyboard shortcut [D] to toggle dark mode (Quentin Brivet-inspired)
+  useEffect(() => {
+    function onKeyDown(e: KeyboardEvent) {
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      if (e.key.toLowerCase() === "d" && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        setTheme(resolvedTheme === "dark" ? "light" : "dark");
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [resolvedTheme, setTheme]);
 
   return (
     <>
-      {/* Top Navbar */}
+      {/* Minimalist Top Bar */}
       <header className="fixed inset-x-0 top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-md">
         <nav className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-          {/* Logo & Name */}
           <a
             href={sanjaiProfile.url}
             className="flex items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             onClick={() => setOpen(false)}
           >
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-border/80 bg-card text-foreground shadow-xs">
-              <SanjaiLogo className="size-5" />
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-xl border border-border bg-card text-foreground shadow-xs">
+              <SanjaiLogo className="size-4.5" />
             </span>
-            <span className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-foreground">
+            <span className="font-display text-lg font-bold tracking-tight text-foreground">
               Sanjai
             </span>
           </a>
 
-          {/* Desktop Nav Links */}
-          <ul className="hidden items-center gap-1 xl:flex lg:flex">
+          <ul className="hidden items-center gap-1 lg:flex">
             {navLinks.map((item) => (
               <li key={item.href}>
                 <a
                   href={item.href}
-                  className="rounded-md px-3 py-1.5 text-xs sm:text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="rounded-full px-3 py-1.5 text-xs sm:text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   {item.label}
                 </a>
@@ -93,30 +110,11 @@ export default function Navbar() {
             ))}
           </ul>
 
-          {/* Right Action Icons & Hire Me Button */}
-          <div className="flex items-center gap-2 sm:gap-2.5">
-            <a
-              href={sanjaiProfile.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub Profile"
-              className="hidden sm:inline-flex size-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:text-foreground"
-            >
-              <Icons.github className="size-4" />
-            </a>
-            <a
-              href={sanjaiProfile.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn Profile"
-              className="hidden sm:inline-flex size-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:text-foreground"
-            >
-              <Icons.linkedin className="size-4" />
-            </a>
-            <ModeToggle className="size-8 rounded-lg border border-border/60 bg-muted/20" />
+          <div className="flex items-center gap-2">
+            <ModeToggle className="size-9 rounded-xl border border-border bg-card text-foreground" />
             <a
               href="#contact"
-              className="inline-flex items-center justify-center rounded-xl bg-foreground px-4 py-1.5 text-xs sm:text-sm font-semibold text-background shadow-xs transition-opacity hover:opacity-90"
+              className="btn-glossy-blue inline-flex h-9 items-center justify-center rounded-full px-4 text-xs sm:text-sm font-semibold"
             >
               Hire Me
             </a>
@@ -125,14 +123,13 @@ export default function Navbar() {
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
               onClick={() => setOpen((prev) => !prev)}
-              className="inline-flex size-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:hidden"
+              className="inline-flex size-9 items-center justify-center rounded-xl text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground lg:hidden"
             >
               {open ? <X className="size-5" /> : <Menu className="size-5" />}
             </button>
           </div>
         </nav>
 
-        {/* Mobile Dropdown Menu */}
         <AnimatePresence>
           {open ? (
             <motion.div
@@ -148,7 +145,7 @@ export default function Navbar() {
                     <a
                       href={item.href}
                       onClick={() => setOpen(false)}
-                      className="block rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                      className="block rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
                     >
                       {item.label}
                     </a>
@@ -160,43 +157,74 @@ export default function Navbar() {
         </AnimatePresence>
       </header>
 
-      {/* Floating Bottom Dock (Circular Icons) */}
-      <aside aria-label="Quick Actions Dock" className="pointer-events-none fixed inset-x-0 bottom-5 z-40 flex justify-center px-4">
-        <div className="pointer-events-auto flex items-center gap-1.5 sm:gap-2 rounded-full border border-border/70 bg-card/90 px-3 py-1.5 shadow-2xl backdrop-blur-2xl">
-          {dockItems.map((item) => {
-            const Icon = item.icon;
-            return (
-              <Tooltip key={item.label}>
-                <TooltipTrigger asChild>
-                  <a
-                    href={item.href}
-                    target={item.external ? "_blank" : undefined}
-                    rel={item.external ? "noopener noreferrer" : undefined}
-                    aria-label={item.label}
-                    className="flex size-9 sm:size-10 items-center justify-center rounded-full border border-border/60 bg-muted/40 text-muted-foreground transition-all hover:bg-muted hover:text-foreground"
-                  >
-                    <Icon className="size-4 sm:size-4.5" />
-                  </a>
-                </TooltipTrigger>
-                <TooltipContent side="top" sideOffset={10} className="rounded-lg text-xs font-medium">
-                  {item.label}
-                </TooltipContent>
-              </Tooltip>
-            );
-          })}
+      {/* Quentin Brivet-inspired Always-Dark Floating Bottom Dock */}
+      <aside
+        aria-label="Quick Navigation Dock"
+        className="pointer-events-none fixed inset-x-0 bottom-5 z-40 flex justify-center px-4"
+      >
+        <div className="pointer-events-auto flex items-center gap-1 rounded-2xl border border-white/10 bg-[#2c2c2c] p-1.5 text-white shadow-[0_12px_32px_rgba(0,0,0,0.35)]">
+          {/* Section Switcher with Sliding White Pill */}
+          <div className="flex items-center gap-0.5">
+            {dockSections.map((section) => {
+              const isActive = activeDock === section.id;
+              return (
+                <a
+                  key={section.id}
+                  href={section.href}
+                  onClick={() => setActiveDock(section.id)}
+                  className={cn(
+                    "relative rounded-xl px-3 py-1.5 text-xs font-medium transition-colors",
+                    isActive ? "text-[#0d0d0d]" : "text-[#a6a6a6] hover:text-white"
+                  )}
+                >
+                  {isActive ? (
+                    <motion.span
+                      layoutId="dock-active-pill"
+                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                      className="absolute inset-0 rounded-xl bg-white shadow-xs"
+                    />
+                  ) : null}
+                  <span className="relative z-10">{section.label}</span>
+                </a>
+              );
+            })}
+          </div>
 
-          {/* Vertical Separator */}
-          <div className="mx-0.5 sm:mx-1 h-5 w-px bg-border/60" />
+          <div className="mx-1 h-5 w-px bg-[#3a3a3a]" />
 
-          {/* Theme Toggle in Dock */}
+          {/* Social Quick Links */}
+          <div className="hidden items-center gap-0.5 sm:flex">
+            {dockSocials.map((item) => {
+              const Icon = item.icon;
+              return (
+                <Tooltip key={item.label}>
+                  <TooltipTrigger asChild>
+                    <a
+                      href={item.href}
+                      target={item.external ? "_blank" : undefined}
+                      rel={item.external ? "noopener noreferrer" : undefined}
+                      aria-label={item.label}
+                      className="flex size-8 items-center justify-center rounded-xl text-[#a6a6a6] transition-colors hover:bg-[#3a3a3a] hover:text-white"
+                    >
+                      <Icon className="size-4" />
+                    </a>
+                  </TooltipTrigger>
+                  <TooltipContent side="top" sideOffset={10} className="rounded-lg text-xs font-medium">
+                    {item.label}
+                  </TooltipContent>
+                </Tooltip>
+              );
+            })}
+          </div>
+
           <Tooltip>
             <TooltipTrigger asChild>
-              <div className="flex size-9 sm:size-10 items-center justify-center rounded-full border border-border/60 bg-muted/40 text-muted-foreground transition-all hover:bg-muted hover:text-foreground">
-                <ModeToggle className="size-full rounded-full border-0 bg-transparent text-muted-foreground hover:text-foreground" />
+              <div className="flex size-8 items-center justify-center rounded-xl bg-[#3d8be8] text-white transition-colors hover:bg-[#4c9bff]">
+                <ModeToggle className="size-full rounded-xl border-0 bg-transparent text-white hover:bg-transparent hover:text-white" />
               </div>
             </TooltipTrigger>
             <TooltipContent side="top" sideOffset={10} className="rounded-lg text-xs font-medium">
-              Theme
+              Toggle Theme (D)
             </TooltipContent>
           </Tooltip>
         </div>
