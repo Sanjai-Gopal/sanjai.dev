@@ -1,6 +1,7 @@
 import { AgentPlaygroundProvider } from "@/components/agent-playground";
 import { AskSanjaiEntry } from "@/components/ask-sanjai";
 import { CanvasEffects } from "@/components/canvas-effects";
+import { CommandMenu } from "@/components/command-menu";
 import { Footer } from "@/components/footer";
 import { MotionProvider } from "@/components/motion-provider";
 import Navbar from "@/components/navbar";
@@ -214,6 +215,7 @@ export default function RootLayout({
                 </div>
                 <Footer />
                 <Navbar />
+                <CommandMenu />
                 <AskSanjaiEntry />
               </AgentPlaygroundProvider>
             </TooltipProvider>

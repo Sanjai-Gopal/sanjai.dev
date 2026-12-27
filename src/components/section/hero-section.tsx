@@ -1,5 +1,5 @@
 import BlurFade from "@/components/magicui/blur-fade";
-import { HeroAmbientCards } from "@/components/hero-ambient-cards";
+import { HeroPipeline } from "@/components/hero-pipeline";
 import { sanjaiProfile } from "@/data/sanjai-profile";
 import { Download } from "lucide-react";
 import Image from "next/image";
@@ -11,11 +11,10 @@ export function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative flex min-h-[84vh] flex-col items-center justify-center gap-12 py-12 text-center"
+      className="relative flex min-h-[84vh] flex-col items-center justify-center gap-10 py-10 text-center"
     >
-      <HeroAmbientCards />
       {/* Pure Quentin Brivet-style Centered Editorial Stack */}
-      <div className="relative z-10 flex max-w-[480px] flex-col items-center gap-5">
+      <div className="relative z-10 flex max-w-[500px] flex-col items-center gap-4">
         {/* Avatar */}
         <BlurFade delay={BLUR_FADE_DELAY}>
           <div className="relative overflow-hidden rounded-full border border-border/80 bg-card p-1 shadow-xl">
@@ -102,16 +101,25 @@ export function HeroSection() {
           <p className="mt-4 text-[11px] text-muted-foreground/75">
             Press{" "}
             <kbd className="inline-flex items-center justify-center rounded border border-border bg-card px-1.5 py-0.5 font-mono text-[10px] font-semibold text-foreground">
+              ⌘K
+            </kbd>{" "}
+            command menu ·{" "}
+            <kbd className="inline-flex items-center justify-center rounded border border-border bg-card px-1.5 py-0.5 font-mono text-[10px] font-semibold text-foreground">
               C
             </kbd>{" "}
-            to leave a comment anywhere ·{" "}
+            comment ·{" "}
             <kbd className="inline-flex items-center justify-center rounded border border-border bg-card px-1.5 py-0.5 font-mono text-[10px] font-semibold text-foreground">
               D
             </kbd>{" "}
-            for theme
+            theme
           </p>
         </BlurFade>
       </div>
+
+      {/* Interactive Live Agentic Architecture Strip */}
+      <BlurFade delay={BLUR_FADE_DELAY * 6} className="w-full flex justify-center">
+        <HeroPipeline />
+      </BlurFade>
 
       {/* Minimalist 4-Metric Strip */}
       <BlurFade delay={BLUR_FADE_DELAY * 6} className="w-full max-w-4xl">

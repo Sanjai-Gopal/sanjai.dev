@@ -19,13 +19,29 @@ export function CanvasEffects() {
     return () => window.removeEventListener("mousemove", handleMove);
   }, [mouseX, mouseY]);
 
-  const background = useMotionTemplate`radial-gradient(520px circle at ${smoothX}px ${smoothY}px, rgba(61, 139, 232, 0.055), transparent 75%)`;
+  const spotlight = useMotionTemplate`radial-gradient(520px circle at ${smoothX}px ${smoothY}px, rgba(61, 139, 232, 0.065), transparent 75%)`;
+  const gridMask = useMotionTemplate`radial-gradient(280px circle at ${smoothX}px ${smoothY}px, black 0%, transparent 80%)`;
 
   return (
-    <motion.div
-      aria-hidden
-      style={{ background }}
-      className="pointer-events-none fixed inset-0 z-0 hidden md:block"
-    />
+    <>
+      {/* Soft ambient cursor spotlight */}
+      <motion.div
+        aria-hidden
+        style={{ background: spotlight }}
+        className="pointer-events-none fixed inset-0 z-0 hidden md:block"
+      />
+      {/* Precision architectural dot-grid revealed only under the cursor */}
+      <motion.div
+        aria-hidden
+        style={{
+          maskImage: gridMask,
+          WebkitMaskImage: gridMask,
+          backgroundImage:
+            "radial-gradient(circle at 1px 1px, rgba(61, 139, 232, 0.35) 1px, transparent 0)",
+          backgroundSize: "24px 24px",
+        }}
+        className="pointer-events-none fixed inset-0 z-0 hidden md:block"
+      />
+    </>
   );
 }
