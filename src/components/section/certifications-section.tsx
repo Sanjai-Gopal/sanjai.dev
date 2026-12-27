@@ -72,6 +72,10 @@ export function CertificationsSection() {
         cert.provider.includes("Canva") ||
         cert.provider.includes("ISRO") ||
         cert.provider.includes("SKCET") ||
+        cert.provider.includes("Unstop") ||
+        cert.provider.includes("IIT") ||
+        cert.type.toLowerCase().includes("hackathon") ||
+        cert.type.toLowerCase().includes("unstop") ||
         cert.name.toLowerCase().includes("hackathon") ||
         cert.name.toLowerCase().includes("canva")
       );
