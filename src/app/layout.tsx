@@ -209,7 +209,7 @@ export default function RootLayout({
                   className="pointer-events-none fixed inset-x-0 top-0 z-0 h-[480px] bg-gradient-to-b from-primary/[0.04] via-transparent to-transparent"
                   aria-hidden
                 />
-                <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-20 pb-24 sm:pt-24">
+                <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-24 sm:pt-12">
                   {children}
                 </div>
                 <Footer />

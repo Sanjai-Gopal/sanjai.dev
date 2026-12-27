@@ -10,13 +10,13 @@ import { SkillsSection } from "@/components/section/skills-section";
 
 export default function Page() {
   return (
-    <main className="flex min-h-dvh flex-col gap-12 sm:gap-14">
+    <main className="flex min-h-dvh flex-col gap-16 sm:gap-24">
       <HeroSection />
-      <AboutSection />
-      <SkillsSection />
       <ProjectsSection />
-      <CertificationsSection />
+      <AboutSection />
       <AchievementsSection />
+      <SkillsSection />
+      <CertificationsSection />
       <FreelancingSection />
       <EducationSection />
       <ContactSection />
