@@ -187,7 +187,7 @@ export function SkillsSection() {
         {sanjaiProfile.skills.map((group, groupIndex) => (
           <BlurFade key={group.category} delay={BLUR_FADE_DELAY * 2 + groupIndex * 0.05}>
             <div className="flex h-full flex-col gap-3 rounded-2xl border border-border/80 bg-card/60 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-500/30 hover:shadow-lg hover:shadow-emerald-500/5">
-              <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-muted-foreground flex items-center justify-between">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center justify-between">
                 <span>{group.category}</span>
                 <span className="size-1.5 rounded-full bg-emerald-500/50" />
               </h3>

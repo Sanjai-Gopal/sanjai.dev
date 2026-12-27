@@ -41,7 +41,7 @@ export function ResumeSection() {
                 <span className="text-xs sm:text-sm font-semibold text-foreground">
                   Sanjai_Resume.pdf
                 </span>
-                <span className="inline-flex items-center gap-1 text-[11px] font-mono text-muted-foreground">
+                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-muted-foreground">
                   <CheckCircle2 className="size-3 text-emerald-500" aria-hidden />
                   1 Page · Single-Column ATS Ready
                 </span>

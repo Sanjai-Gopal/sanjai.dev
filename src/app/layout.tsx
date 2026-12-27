@@ -11,19 +11,22 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { sanjaiProfile } from "@/data/sanjai-profile";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Outfit } from "next/font/google";
-import { GeistMono } from "geist/font/mono";
+import { Inter, Sora, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const plusJakarta = Plus_Jakarta_Sans({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-jakarta",
+  variable: "--font-inter",
   display: "swap",
 });
-const geistMono = GeistMono;
-const outfit = Outfit({
+const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  variable: "--font-outfit",
+  variable: "--font-mono",
+  display: "swap",
+});
+const sora = Sora({
+  subsets: ["latin"],
+  variable: "--font-sora",
   display: "swap",
 });
 
@@ -191,10 +194,10 @@ export default function RootLayout({
       <body
         className={cn(
           "min-h-screen bg-background font-sans antialiased relative selection:bg-[#3d8be8]/20 selection:text-[#3d8be8]",
-          plusJakarta.className,
-          plusJakarta.variable,
-          geistMono.variable,
-          outfit.variable
+          inter.className,
+          inter.variable,
+          jetbrainsMono.variable,
+          sora.variable
         )}
       >
         <script

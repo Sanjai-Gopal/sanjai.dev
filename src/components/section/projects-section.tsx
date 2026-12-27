@@ -64,7 +64,7 @@ export function ProjectsSection() {
                 <span>{category}</span>
                 <span
                   className={cn(
-                    "flex size-4 items-center justify-center rounded-full text-[10px] font-mono",
+                    "flex size-4 items-center justify-center rounded-full text-[10px]",
                     isActive
                       ? "bg-emerald-500/20 text-emerald-300 font-semibold"
                       : "bg-muted text-muted-foreground"

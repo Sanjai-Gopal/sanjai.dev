@@ -154,7 +154,7 @@ export function CertificationsSection() {
                       {cert.type}
                     </span>
                     {"license" in cert && cert.license ? (
-                      <span className="inline-flex items-center gap-1 rounded-full border border-primary/20 bg-primary/5 px-2 py-0.5 text-[10px] font-mono font-medium text-primary">
+                      <span className="inline-flex items-center gap-1 rounded-full border border-primary/20 bg-primary/5 px-2 py-0.5 text-[10px] font-medium text-primary">
                         <ShieldCheck className="size-3" />
                         {cert.license}
                       </span>

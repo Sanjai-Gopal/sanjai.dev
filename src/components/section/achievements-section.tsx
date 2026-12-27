@@ -49,7 +49,7 @@ export function AchievementsSection() {
                       <Icon className="size-5" aria-hidden />
                     </span>
                     {"tag" in achievement && achievement.tag ? (
-                      <span className="inline-flex rounded-full border border-border/70 bg-background/80 px-2.5 py-0.5 text-[11px] font-mono font-medium text-muted-foreground">
+                      <span className="inline-flex rounded-full border border-border/70 bg-background/80 px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground">
                         {achievement.tag}
                       </span>
                     ) : null}
