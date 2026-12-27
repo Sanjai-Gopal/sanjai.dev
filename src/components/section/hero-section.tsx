@@ -31,13 +31,16 @@ export function HeroSection() {
           </div>
         </BlurFade>
 
-        {/* Grounded Identity Pill */}
+        {/* Executive Availability & Identity Pill */}
         <BlurFade delay={BLUR_FADE_DELAY * 2}>
-          <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-border/80 bg-card/80 px-3.5 py-1 text-xs font-medium text-muted-foreground shadow-2xs backdrop-blur-sm">
-            <span className="size-1.5 rounded-full bg-emerald-500" />
+          <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-emerald-500/25 bg-card/85 px-4 py-1.5 text-xs font-medium text-muted-foreground shadow-sm backdrop-blur-md">
+            <span className="relative flex size-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
+            </span>
             <span className="font-semibold text-foreground">{sanjaiProfile.name}</span>
-            <span>·</span>
-            <span>B.Tech AI &amp; DS @ SKCET (9.0 CGPA)</span>
+            <span className="text-border">•</span>
+            <span>Open to AI Engineering &amp; Consulting</span>
           </div>
         </BlurFade>
 

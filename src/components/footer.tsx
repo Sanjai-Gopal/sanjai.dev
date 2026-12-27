@@ -39,7 +39,7 @@ export function Footer() {
             Sanjai
           </p>
           <p className="text-xs sm:text-sm text-muted-foreground">
-            AI &amp; Full-Stack Systems Engineer · SKCET · heysanjai.cv
+            AI &amp; Full-Stack Systems Engineer · heysanjai.cv
           </p>
         </div>
 
