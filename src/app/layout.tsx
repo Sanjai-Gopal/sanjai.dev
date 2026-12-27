@@ -2,6 +2,7 @@ import { AgentPlaygroundProvider } from "@/components/agent-playground";
 import { AskSanjaiEntry } from "@/components/ask-sanjai";
 import { CanvasEffects } from "@/components/canvas-effects";
 import { CommandMenu } from "@/components/command-menu";
+import { PageTransition } from "@/components/page-transition";
 import { Footer } from "@/components/footer";
 import { MotionProvider } from "@/components/motion-provider";
 import Navbar from "@/components/navbar";
@@ -218,7 +219,7 @@ export default function RootLayout({
                   aria-hidden
                 />
                 <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-24 sm:pt-12">
-                  {children}
+                  <PageTransition>{children}</PageTransition>
                 </div>
                 <Footer />
                 <Navbar />
